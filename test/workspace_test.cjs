@@ -39,6 +39,9 @@ async function main() {
     assert.equal($("#view-evidence").hidden, true);
     assert.equal($("#view-accusation").hidden, true);
     assert.equal($("#inspector-interview-tab").disabled, true);
+    assert.equal($("#map-current-room").textContent, "Study", "Run the server with START_ROOM=study");
+    assert.equal($("#movement").hidden, false, "The opening says where the player begins");
+    assert.match($("#movement").textContent, /begin your search in the Study/);
 
     $("#suspect-mustard").click();
     await waitFor(() => !$("#inspector-interview").hidden, "Portrait opens the inspector interview");

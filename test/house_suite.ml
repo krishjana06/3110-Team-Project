@@ -71,6 +71,52 @@ let test_starting_room_events_wait_for_haunt _ =
   assert_equal ~msg:"and a second haunt fires nothing" ~printer:strings []
     (event_ids events)
 
+let test_start_at_a_chosen_room _ =
+  let house = House.start_at (house_case ()) "cellar" in
+  assert_equal ~printer:Fun.id "cellar" (House.location house);
+  assert_equal ~printer:strings [ "cellar" ] (House.visited house);
+  assert_equal ~msg:"start_at fires nothing by itself" ~printer:strings [] (House.fired house);
+  assert_equal ~printer:strings [] (House.passages_used house)
+
+let test_start_at_an_unknown_room_is_refused _ =
+  match House.start_at (house_case ()) "belfry" with
+  | exception Invalid_argument _ -> ()
+  | _ -> assert_failure "starting in a room the case does not have should be refused"
+
+let test_start_rooms_are_on_a_hallway _ =
+  (* The attic is on no hallway and its ladder needs the key from the foyer,
+     so a player starting there would be shut in. *)
+  assert_equal ~msg:"the attic is never a start room" ~printer:strings
+    [ "foyer"; "parlour"; "cellar" ]
+    (House.start_rooms (house_case ()));
+  assert_equal ~msg:"with no hallways at all, every room may be a start" ~printer:strings
+    [ "study"; "hall" ]
+    (House.start_rooms (Case.load (fixture "minimal.json")));
+  assert_equal ~msg:"every room of the shipped house may be a start" ~printer:string_of_int 9
+    (List.length (House.start_rooms Case.data))
+
+let test_random_start_draws_every_start_room _ =
+  let case = house_case () in
+  let rng = Random.State.make [| 3110 |] in
+  let drawn =
+    List.init 200 (fun _ -> House.location (House.random_start ~rng case))
+    |> List.sort_uniq compare
+  in
+  assert_equal ~msg:"200 draws land in every start room and nowhere else" ~printer:strings
+    [ "cellar"; "foyer"; "parlour" ] drawn;
+  let house = House.random_start ~rng case in
+  assert_equal ~msg:"a random start has visited only its own room" ~printer:strings
+    [ House.location house ] (House.visited house);
+  assert_equal ~msg:"and has fired nothing" ~printer:strings [] (House.fired house)
+
+let test_random_start_repeats_with_the_same_seed _ =
+  let case = Case.data in
+  let draws seed =
+    let rng = Random.State.make [| seed |] in
+    List.init 20 (fun _ -> House.location (House.random_start ~rng case))
+  in
+  assert_equal ~msg:"the same seed gives the same starts" ~printer:strings (draws 42) (draws 42)
+
 (* ------------------------------------------------------------------ *)
 (* Hallways and passages                                                *)
 (* ------------------------------------------------------------------ *)
@@ -244,9 +290,9 @@ let test_a_case_without_exploration_data_still_loads _ =
 (* Properties of the shipped house                                      *)
 (* ------------------------------------------------------------------ *)
 
-(** [reachable case clues] is every room a player holding [clues] can walk to
-    from the first room, found by following routes until nothing new opens. *)
-let reachable (case : Case.t) clues =
+(** [reachable case clues first] is every room a player holding [clues] can
+    walk to from [first], found by following routes until nothing new opens. *)
+let reachable (case : Case.t) clues first =
   let rec spread seen = function
     | [] -> seen
     | room :: rest ->
@@ -257,20 +303,24 @@ let reachable (case : Case.t) clues =
         in
         spread (seen @ next) (rest @ next)
   in
-  let first = House.location (House.start case) in
   spread [ first ] [ first ]
 
 let test_every_room_can_be_reached_without_clues _ =
   (* The passage is a shortcut, not the only way in: a player who never finds
      the portrait must still be able to search the conservatory. *)
   let case = Case.data in
-  let missing =
-    List.filter
-      (fun (r : Case.room) -> not (List.mem r.id (reachable case [])))
-      case.rooms
-  in
-  assert_equal ~msg:"every room is reachable by hallways alone" ~printer:strings []
-    (List.map (fun (r : Case.room) -> r.id) missing)
+  List.iter
+    (fun first ->
+      let missing =
+        List.filter
+          (fun (r : Case.room) -> not (List.mem r.id (reachable case [] first)))
+          case.rooms
+      in
+      assert_equal
+        ~msg:("every room is reachable by hallways alone from the " ^ first)
+        ~printer:strings []
+        (List.map (fun (r : Case.room) -> r.id) missing))
+    (House.start_rooms case)
 
 let test_the_ghost_walk_opens_with_the_portrait_latch _ =
   let case = Case.data in
@@ -284,7 +334,7 @@ let test_the_ghost_walk_opens_with_the_portrait_latch _ =
   assert_bool "the portrait latch opens the ghost walk" (via_passage [ "passage_latch" ])
 
 let test_every_event_is_in_a_room_that_can_be_reached _ =
-  let rooms = reachable Case.data [] in
+  let rooms = reachable Case.data [] (House.location (House.start Case.data)) in
   List.iter
     (fun (e : Case.event) ->
       assert_bool (e.id ^ " is in a reachable room") (List.mem e.room rooms))
@@ -295,6 +345,12 @@ let suite =
   >::: [
          "the player starts in the first room" >:: test_start_in_the_first_room;
          "starting-room events wait for haunt" >:: test_starting_room_events_wait_for_haunt;
+         "the player can start in a chosen room" >:: test_start_at_a_chosen_room;
+         "starting in an unknown room is refused" >:: test_start_at_an_unknown_room_is_refused;
+         "start rooms are on a hallway" >:: test_start_rooms_are_on_a_hallway;
+         "a random start draws every start room" >:: test_random_start_draws_every_start_room;
+         "a random start repeats with the same seed"
+         >:: test_random_start_repeats_with_the_same_seed;
          "hallways join their rooms" >:: test_hallways_join_their_rooms;
          "passages open with their clue" >:: test_passages_open_with_their_clue;
          "a hallway is preferred to a passage" >:: test_a_hallway_is_preferred_to_a_passage;
@@ -310,7 +366,7 @@ let suite =
          "events stay in their room" >:: test_events_stay_in_their_room;
          "a case without exploration data still loads"
          >:: test_a_case_without_exploration_data_still_loads;
-         "every room can be reached without clues"
+         "every room can be reached from every start without clues"
          >:: test_every_room_can_be_reached_without_clues;
          "the ghost walk opens with the portrait latch"
          >:: test_the_ghost_walk_opens_with_the_portrait_latch;

@@ -21,11 +21,29 @@ type move_result =
   | Passage_locked of Case.passage
   | Unknown_room
 
+let standing_in room = { location = room; visited = [ room ]; fired = []; passages_used = [] }
+
 let start (case : Case.t) =
   match case.rooms with
   | [] -> invalid_arg "House.start: the case has no rooms"
-  | first :: _ ->
-      { location = first.id; visited = [ first.id ]; fired = []; passages_used = [] }
+  | first :: _ -> standing_in first.id
+
+let start_at (case : Case.t) room =
+  if List.exists (fun (r : Case.room) -> r.id = room) case.rooms then standing_in room
+  else invalid_arg ("House.start_at: the case has no room " ^ room)
+
+let start_rooms (case : Case.t) =
+  let all = List.map (fun (r : Case.room) -> r.id) case.rooms in
+  let on_hallway id = List.exists (fun (h : Case.hallway) -> List.mem id h.rooms) case.hallways in
+  match List.filter on_hallway all with [] -> all | some -> some
+
+let random_start ?rng (case : Case.t) =
+  match start_rooms case with
+  | [] -> invalid_arg "House.random_start: the case has no rooms"
+  | rooms ->
+      let n = List.length rooms in
+      let i = match rng with Some state -> Random.State.int state n | None -> Random.int n in
+      standing_in (List.nth rooms i)
 
 let location house = house.location
 let visited house = house.visited

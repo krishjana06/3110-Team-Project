@@ -17,12 +17,15 @@ dune exec bin/main.exe
 Open **http://127.0.0.1:8080** if the browser does not launch automatically.
 Use `NO_BROWSER=1 dune exec bin/main.exe` to skip automatic browser launch.
 If port 8080 is already in use, run `PORT=8081 dune exec bin/main.exe` and open
-`http://127.0.0.1:8081`. Restart a running server after backend changes so the
+`http://127.0.0.1:8081`. Each new game starts in a random room; set
+`START_ROOM` to a room id (for example `START_ROOM=study dune exec bin/main.exe`)
+to choose it instead. Restart a running server after backend changes so the
 new artwork routes are available.
 
 - Use **The house**, **Your evidence**, and **Make accusation** to switch
   workspace tabs. The suspect strip stays available above every view.
-- You start in the study. Select a room on the floor plan, or a button under
+- You start in a random room, and the game tells you which one. If that
+  room is haunted, its event happens as you arrive. Select a room on the floor plan, or a button under
   **Ways out**, to walk there. The north corridor joins the top and middle rows
   and the south corridor joins the middle and bottom rows, so reaching the
   bottom row from the top means passing through a middle room. Rooms you

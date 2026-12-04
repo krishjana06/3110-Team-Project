@@ -46,6 +46,26 @@ val start : Case.t -> t
     No events fire here; call {!haunt} for events in the starting room.
     @raise Invalid_argument if [case] has no rooms. *)
 
+val start_at : Case.t -> string -> t
+(** [start_at case room] is a player standing in [room], having visited only
+    that room, with no events fired and no passage used. Like {!start}, it
+    fires nothing; call {!haunt} for events in the starting room.
+    @raise Invalid_argument if [case] has no room [room]. *)
+
+val start_rooms : Case.t -> string list
+(** [start_rooms case] is every room a new game may begin in, in the order of
+    [case.rooms]: each room that opens onto at least one hallway, so that a
+    player can always walk out of it without first finding a clue. A room
+    reached only by passages is left out, since a player starting there could
+    be shut in. If no room is on a hallway, every room is a start room. It is
+    empty only when [case] has no rooms. *)
+
+val random_start : ?rng:Random.State.t -> Case.t -> t
+(** [random_start ?rng case] is {!start_at} applied to a room drawn uniformly
+    from {!start_rooms}, using [rng] (default: the global [Random] generator).
+    Passing a seeded [rng] makes the choice repeatable.
+    @raise Invalid_argument if [case] has no rooms. *)
+
 val location : t -> string
 (** [location house] is the identifier of the room the player is in. *)
 

@@ -6,7 +6,7 @@ const interviewContent = document.querySelector("#interview-content");
 const evidenceList = document.querySelector("#evidence-list");
 const notice = document.querySelector("#notice");
 
-let selectedRoom = "study";
+let selectedRoom = null;
 let selectedCharacter = null;
 let currentState = null;
 let busy = false;
@@ -506,6 +506,12 @@ function render(state) {
   renderObjects(state.selectedRoom);
   renderExits(state.routes);
   renderHaunting(state.haunting);
+  if (state.opening) {
+    // Before the first action, say where the random start put the player.
+    const movement = document.querySelector("#movement");
+    movement.textContent = state.opening;
+    movement.hidden = false;
+  }
   renderEvidence(state.evidence, state.newEvidence);
   renderJournal(state.history);
   fillSelect("accused", state.characters);
