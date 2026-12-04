@@ -1,4 +1,7 @@
-"""HTTP integration checks for a fresh local game server (standard library only)."""
+"""HTTP integration checks for a fresh local game server (standard library only).
+
+The game normally starts in a random room. These checks follow a fixed route,
+so start the server with START_ROOM=study (see test/README.md)."""
 import json
 import os
 from urllib.parse import urlencode
@@ -37,11 +40,18 @@ assert not state['evidence'], 'Restart the server before running this playthroug
 assert len(state['rooms']) == 9 and len(state['characters']) == 6
 assert len(state['weapons']) == 6
 assert 'solution' not in state
-# Movement: the game starts in the study, which opens onto the north corridor.
-assert state['location'] == 'study' and state['selectedRoom']['current']
+# Movement: the server was pinned to start in the study, which opens onto the
+# north corridor.
+assert state['location'] == 'study', 'Start the server with START_ROOM=study for this playthrough.'
+assert state['selectedRoom']['current']
+assert state['opening'] == 'You begin your search in the Study.'
+assert state['haunting'] == [], 'Nothing haunts the study until the passage tracks are found'
+assert request('/api/state')['opening'], 'Refreshing before acting keeps the welcome'
 assert {r['id'] for r in state['routes']} == {'hall', 'lounge', 'library', 'billiard', 'dining'}
 state = move('kitchen')
 assert state['location'] == 'study' and 'No hallway' in state['notice']
+assert state['opening'] is None, 'The welcome ends once the player acts'
+
 assert 'Billiard Room' in state['notice'], 'A refused walk suggests a way round'
 state = move('conservatory')
 assert state['location'] == 'study' and 'draft' in state['notice']

@@ -51,13 +51,21 @@ check that they can be *found*, so these are genuinely separate.
 Expected answers were derived from the case file and the rules by hand, not
 taken from program output.
 
-### `test/house_suite.ml`: OUnit2, 27 checks
+### `test/house_suite.ml`: OUnit2, 32 checks
 
 Exploring the house. `fixtures/house.json` is a correct four-room house drawn so
 each rule shows up in exactly one place (see the comment at the top of the
 suite): two hallways sharing the parlour, an attic reachable only by a
 key-locked ladder, a key-locked dumbwaiter, an always-open service door
 duplicating a hallway, and four events, one of which needs another's clue.
+
+**Starting out.** `House.start` puts the player in the first room and
+`House.start_at` in a chosen one; neither fires events, and an unknown room is
+refused. A random start only picks rooms on a hallway (`House.start_rooms`), so
+the attic, which is reachable only by the locked ladder, is never one. With a
+seeded generator, 200 draws land in the foyer, parlour, and cellar and nowhere
+else, and the same seed gives the same starts. A case with no hallways may
+start anywhere.
 
 **Movement.** Hallways join every room on them; passages open only with
 their clues and work both ways; a room joined by both a hallway and a passage
@@ -74,8 +82,8 @@ hallway, passage, or event ids; a hallway, passage, or event naming an absent
 room; a passage or event naming an unknown clue; a passage with three ends. As
 in the case suite, the full error text is checked.
 
-**The shipped house.** Every room is reachable from the study by hallways
-alone (the passage is a shortcut, not the only way to the conservatory), the
+**The shipped house.** All nine rooms are start rooms, and every room is
+reachable from every one of them by hallways alone (the passage is a shortcut, not the only way to the conservatory), the
 ghost walk opens with the portrait latch, and every event is in a reachable
 room.
 
@@ -96,6 +104,8 @@ check were confirmed against deliberately broken copies of the project:
 | `House.passage_open` returns `true` always | `hallways join their rooms`, `a hallway is preferred to a passage`, `refused moves change nothing`, and `the ghost walk opens with the portrait latch` failed; the other 23 passed |
 | Changed `Case.unlocked` to return `true` always | `an object stays locked until every requirement is held` and `the hidden passage stays shut until the portrait is examined` both failed; the other 31 passed |
 
+| `House.start_rooms` returns every room, ignoring hallways | `start rooms are on a hallway` and `a random start draws every start room` failed; the other 30 house checks passed |
+
 In every case exactly the tests that should have failed did, and nothing else
 did.
 
@@ -107,8 +117,11 @@ DOM checks, Node and a package installed outside the repository.
 Start a server first:
 
 ```sh
-PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
+START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
 ```
+
+Both checks follow a fixed route from the study, so pin the start room with
+`START_ROOM=study`; without it the game starts in a random room.
 
 Then, in another shell:
 

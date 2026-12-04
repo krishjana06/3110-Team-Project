@@ -55,3 +55,13 @@ integration checks. Expected test results were derived by hand from
 `test/fixtures/house.json` and the movement rules, not from program output, and
 the suite was confirmed to fail against two deliberately broken copies of
 `House`. Review by the backup owner is pending.
+
+## Random starting room — December 4, 2026
+
+Suchit Basineni (ssb278). Claude (Opus 5.5) helped add `House.start_at`,
+`House.start_rooms`, and `House.random_start`; the random start, the
+`START_ROOM` override, and the opening message and starting-room events in
+`bin/main.ml` and `web/app.js`; the new checks in `test/house_suite.ml`; and
+the pinned start in the HTTP and DOM integration checks. The new tests were
+confirmed to fail against a deliberately broken `House.start_rooms`. Review by
+the backup owner is pending.
