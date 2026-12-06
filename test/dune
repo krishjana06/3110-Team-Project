@@ -1,3 +1,7 @@
+(env
+ (dev
+  (env-vars (CASE_VARIANT mustard))))
+
 (test
  (name case_test)
  (modules case_test)
@@ -10,6 +14,7 @@
  (libraries case dialogue ounit2 yojson)
  (deps
   ../data/case.json
+  (glob_files ../data/cases/*.json)
   (glob_files fixtures/*.json)))
 
 (test
@@ -18,4 +23,5 @@
  (libraries case house ounit2)
  (deps
   ../data/case.json
+  (glob_files ../data/cases/*.json)
   (glob_files fixtures/*.json)))

@@ -100,7 +100,11 @@ dune exec bin/main.exe
 The server listens on `http://127.0.0.1:8080` and attempts to open that address
 in the default browser. If it cannot open a browser, enter the address manually.
 Stop the server with **Ctrl+C**. Progress is held in server memory and resets
-when the server stops.
+when the server stops. Each launch randomly selects one authored case: Mustard
+in the Study, White in the Kitchen, or Plum in the Library. The selection is
+shared by browsers connected to that server and may repeat on a later launch.
+Set `CASE_VARIANT=mustard`, `CASE_VARIANT=white`, or `CASE_VARIANT=plum` before
+the command to choose a specific case.
 
 If port 8080 is already occupied, choose another port:
 
@@ -119,13 +123,14 @@ NO_BROWSER=1 dune exec bin/main.exe
 For a predictable starting location, launch from the project root with:
 
 ```sh
-START_ROOM=study dune exec bin/main.exe
+CASE_VARIANT=mustard START_ROOM=study dune exec bin/main.exe
 ```
 
 In the browser, select Colonel Mustard and ask where he was. Return to the
 Study and inspect the writing desk. The desk reveals a cufflink; interview
 Mustard again and the cufflink follow-up question should now be available.
-This demonstrates how an interview and a room search share clues.
+This demonstrates how an interview and a room search share clues. Pinning
+`CASE_VARIANT=mustard` makes this example reproducible.
 
 ## Optional HTTP and browser checks
 

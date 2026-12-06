@@ -147,14 +147,16 @@ val load : string -> t
     @raise Failure if the case is not internally consistent; see {!validate}. *)
 
 val data : t
-(** [data] is the case the running game uses, read from [data/case.json]. The
-    file is located by searching the working directory and then its ancestors,
-    so the game may be started from anywhere inside the project.
+(** [data] is the active case, selected once when the process starts from the
+    authored cases in [data/case.json] and [data/cases/]. Set [CASE_VARIANT]
+    to [mustard], [white], or [plum] for a fixed selection; without it a case
+    is chosen at random. The files are located by searching the working
+    directory and then its ancestors, so the game may be started from anywhere
+    inside the project.
 
     This is evaluated when the module is first used, which means a missing or
     invalid case file reports its problem at startup rather than at the first
-    call. Tests that need a different case should use {!load} instead of
-    reaching for this value. *)
+    call. Tests that need a particular file should use {!load}. *)
 
 val find_clue : string -> clue option
 (** [find_clue id] is the clue of [data] with identifier [id], or [None] if

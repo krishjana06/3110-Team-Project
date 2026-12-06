@@ -117,11 +117,12 @@ DOM checks, Node and a package installed outside the repository.
 Start a server first:
 
 ```sh
-START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
+CASE_VARIANT=mustard START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
 ```
 
-Both checks follow a fixed route from the study, so pin the start room with
-`START_ROOM=study`; without it the game starts in a random room.
+Both checks use the Mustard case and follow a fixed route from the study, so
+pin the case with `CASE_VARIANT=mustard` and the start room with
+`START_ROOM=study`. Without these settings, both are selected at random.
 
 Then, in another shell:
 
