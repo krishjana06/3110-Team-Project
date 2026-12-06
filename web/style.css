@@ -30,6 +30,8 @@ button:disabled { cursor: default; opacity: .45; }
 .workspace-tabs button, .inspector-tabs button, .dossier-tabs button { min-height: 40px; padding: 8px 16px; background: none; border: 0; border-radius: 4px; color: var(--muted); font-size: .875rem; white-space: nowrap; transition: color .16s, background .16s; }
 .workspace-tabs button:hover, .inspector-tabs button:hover, .dossier-tabs button:hover { background: #ffffff06; color: #ede9df; }
 .workspace-tabs button[aria-selected="true"] { color: #e0c7a5; background: #c4a47a12; }
+.workspace-tabs #tab-accusation { border: 1px solid #c4a47a60; color: #e0c7a5; }
+.workspace-tabs #tab-accusation[aria-selected="true"] { border-color: var(--accent); }
 .count { display: inline-block; color: var(--accent); font-size: .75rem; margin-left: 8px; font-variant-numeric: tabular-nums; }
 .case-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .case-heading { display: flex; gap: 16px; align-items: baseline; }
@@ -175,12 +177,17 @@ select:hover { border-color: #c4a47a80; }
 .accusation-intro h2 { font-size: 24px; font-weight: 500; margin: 0 0 16px; }
 .accusation-intro p { font-size: .875rem; color: #bfb3a0; line-height: 1.75; margin: 0 0 16px; max-width: 38ch; }
 .accusation-intro .muted { color: #9d9282; }
+.accusation-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .accusation-note { padding: 24px; background: #28251f; border-radius: 4px; box-shadow: 0 4px 8px #0002; }
-#accusation-form { display: grid; gap: 16px; }
-#accusation-form label { color: #c6b79f; font-size: .75rem; }
-#accusation-form select { display: block; width: 100%; margin-top: 8px; }
+#accusation-form { display: grid; gap: 8px; }
+#accusation-form label { color: #c6b79f; font-size: .8125rem; }
+#accusation-form select { display: block; width: 100%; margin-bottom: 12px; }
+.accusation-theory { padding: 16px; border: 1px solid #c4a47a38; border-radius: 4px; background: #201d18; }
+.accusation-theory h3 { margin: 0 0 6px; color: var(--accent); font-size: .75rem; font-weight: 500; }
+.accusation-theory p { margin: 0; font: 400 1.0625rem/1.6 Georgia, "Times New Roman", serif; }
+.accusation-help { margin: 4px 0; color: #bfb3a0; font-size: .8125rem; line-height: 1.6; }
 .accuse-button { text-align: center; font-size: .875rem; color: #201a13; background: var(--accent); border-color: var(--accent); font-weight: 600; }
-.accuse-button:hover { background: #d4b58c; }
+.accuse-button:hover:not(:disabled) { background: #d4b58c; }
 .accusation-feedback, .ending { padding-top: 16px; font-size: .875rem; color: #d3bea0; line-height: 1.7; margin: 0; }
 .ending { color: #e4d4ba; }
 .workspace-footer { display: flex; justify-content: space-between; gap: 16px; font-size: .625rem; color: #827b70; }
@@ -256,7 +263,7 @@ dialog p { font-size: .9375rem; line-height: 1.8; }
 @media (max-width: 480px) {
   .masthead { gap: 4px; }
   .workspace-tabs { width: 100%; margin: 0; justify-content: space-between; }
-  .workspace-tabs button { padding: 6px 8px; min-height: 32px; }
+  .workspace-tabs button { flex: 1 1 0; min-width: 0; padding: 6px; min-height: 40px; white-space: normal; font-size: .75rem; }
   .case-heading h1 { font-size: 24px; }
   .case-number { display: none; }
   .shelf-label { padding-bottom: 4px; }

@@ -1,19 +1,19 @@
 {
   "title": "The Scholar’s Last Argument",
-  "intro": "At 9:20 p.m., a scream brings you to the library. Edmund Ashcroft lies beside the reading table, and one of the manor’s guests has vanished into the crowd. The storm has cut off the road. A heavy impact was heard at 9:15, during the blackout.",
-  "objective": "Search the manor, compare each account with the evidence, and identify the person who killed Ashcroft, the weapon used, and the room where it happened.",
+  "intro": "At 9:15 p.m., lightning strikes and Ashcroft’s estate goes dark. Five minutes later, a scream draws you to the library. Your host, Edmund Ashcroft, is dead. A fallen oak blocks the road and the telephone line is down. You and the six suspects are trapped until morning. At dinner, Ashcroft hinted that he had secrets to reveal. Now someone has made sure he never will.",
+  "objective": "Find the killer, the weapon, and the room where Ashcroft was killed. Search the house, question all six suspects, and return with evidence to challenge their stories. Keep track of what you discover in Your evidence. When your theory fits, choose Make an accusation.",
   "rooms": [
     {
       "id": "study",
       "name": "Study",
       "row": 1,
       "col": 1,
-      "description": "Ashcroft’s study is undisturbed, though charity papers are missing from one drawer. There is no body here.",
+      "description": "Charity papers spill from a splintered desk drawer. Someone has searched this room in a hurry. The body was found elsewhere, but this disturbance may explain why the guests are so reluctant to talk.",
       "objects": [
         {
           "id": "desk",
           "name": "Search the writing desk",
-          "description": "Beneath a blotter is a letter addressed to Colonel Mustard. A small brass cufflink lies caught in a splinter of the desk.",
+          "description": "A small brass cufflink bearing a regimental crest is caught in fresh splinters along the desk edge. Beneath the blotter, an unfinished letter is addressed to Colonel Mustard.",
           "clue": "cufflink",
           "requires": []
         },
@@ -45,7 +45,7 @@
         {
           "id": "portrait",
           "name": "Investigate the knocking portrait",
-          "description": "A loose shutter cord knocks against the wall. Pulling it shifts the portrait and exposes a diagram of a service passage between the conservatory and study. The ghost has a practical explanation.",
+          "description": "You trace the knocking to a loose shutter cord tapping inside the wall. As you free it, the portrait shifts, revealing a faded service diagram: a passage from the conservatory bookcase to the study fireplace, with the latch positions marked.",
           "clue": "passage_latch",
           "requires": []
         },
@@ -86,12 +86,12 @@
       "name": "Library",
       "row": 3,
       "col": 1,
-      "description": "The library is the murder scene. A chair is overturned beside the reading table, and one bookcase has been shoved out of line.",
+      "description": "Ashcroft’s covered body lies beside the library reading table. A chair is overturned and a bookcase has been pushed out of line. Plum’s open watch and notebook sit among the scattered papers.",
       "objects": [
         {
           "id": "watch",
           "name": "Examine the pocket watch",
-          "description": "The glass cracked when Plum dropped his watch during the blackout. It stopped at 9:15. From here, the study wall is only a few feet away.",
+          "description": "An open pocket watch lies between two books. Its glass is cracked and its hands have stopped at 9:15. A fresh chip in the table edge suggests where it fell.",
           "clue": "stopped_watch",
           "requires": []
         },
@@ -105,12 +105,16 @@
         {
           "id": "scene",
           "clue": "library_scene",
-          "requires": []
+          "requires": [],
+          "name": "Examine the disturbed reading table",
+          "description": "A fresh groove dents the edge of the reading table. Beside it is a narrow smear of blood. A partial muddy shoe mark points toward the south corridor and the billiard room."
         },
         {
           "id": "notes",
           "clue": "plum_notes",
-          "requires": []
+          "requires": [],
+          "name": "Read Plum’s marked notebook",
+          "description": "Plum has underlined a sentence: “E.A. will burn the letters after dinner.” In the margin, a hurried note reads: “Retrieve them before 9:15.” The last page is creased and smudged."
         }
       ]
     },
@@ -124,7 +128,7 @@
         {
           "id": "pipe",
           "name": "Inspect the lead pipe",
-          "description": "A short lead pipe rests in a repair tray. Both ends are wrapped in undisturbed cobwebs; dust covers its entire length.",
+          "description": "A short lead pipe has been laid across the repair tray. Dust has been wiped from its middle, leaving the shape of a grip. A trace of blood remains at one end; its rounded edge resembles the fresh groove in the library table.",
           "clue": "lead_pipe",
           "requires": []
         },
@@ -142,12 +146,12 @@
       "name": "Dining Room",
       "row": 3,
       "col": 5,
-      "description": "Six places remain set around the abandoned dinner. One of the two silver candlesticks is missing; the other is still upright.",
+      "description": "Dinner plates stand abandoned around the long table. One silver candlestick remains between the wine glasses; its partner is missing. Mustard’s violet jacket hangs over a chair.",
       "objects": [
         {
           "id": "candlestick",
           "name": "Look beneath the sideboard",
-          "description": "The silver candlestick was found beneath the sideboard. Its dent and violet wool fiber match evidence from Mustard’s earlier visit, but there is no blood on it.",
+          "description": "Behind the sideboard lies the missing candlestick. Its base is dented, and a violet wool fiber clings to a rough edge. There is old wax on the silver, but no visible blood.",
           "clue": "candlestick",
           "requires": []
         },
@@ -389,7 +393,7 @@
       "title": "A dinner candlestick",
       "kind": "Weapon",
       "source": "Dining Room · beneath the sideboard",
-      "description": "The silver candlestick has old wax and a violet wool fiber, but no blood. It was moved during dinner service and is unrelated to Ashcroft’s death."
+      "description": "The dented candlestick has old wax and a violet wool fiber on its base, but no visible blood. Its partner remains on the dinner table."
     },
     {
       "id": "torn_sleeve",
@@ -494,7 +498,7 @@
       "title": "A changed account",
       "kind": "Testimony",
       "source": "Colonel Mustard",
-      "description": "Confronted with the matching heel, Mustard admits entering the study through the hidden passage."
+      "description": "Mustard admits using the passage around 9:10, arguing with Ashcroft in the study, damaging his cuff, and hiding a candlestick afterward. He says Ashcroft was alive when he left; the body was found in the library."
     },
     {
       "id": "white_account",
@@ -508,7 +512,7 @@
       "title": "The missing table ornament",
       "kind": "Testimony",
       "source": "Mrs. White",
-      "description": "White saw both candlesticks at dinner at 9:05. A candlestick was later hidden under the dining-room sideboard."
+      "description": "White says both candlesticks were on the table at 9:05. She and Green stayed in the kitchen afterward and did not see one being removed."
     },
     {
       "id": "passage_knowledge",
@@ -571,7 +575,7 @@
       "title": "Violet wool comparison",
       "kind": "Testimony",
       "source": "Professor Plum",
-      "description": "The violet wool on the candlestick resembles Mustard’s torn sleeve. The candlestick has no blood and is not the murder weapon."
+      "description": "Plum says the wool on the candlestick resembles Mustard’s torn sleeve. This connects Mustard to the object, but does not establish when or how it was used."
     },
     {
       "id": "library_scene",
@@ -592,7 +596,7 @@
     {
       "id": "plum_confession",
       "title": "Plum’s admission",
-      "description": "Confronted with the library evidence, Plum admits striking Ashcroft with the lead pipe to obtain the letters. He says he returned the pipe to the billiard room after the blackout.",
+      "description": "Plum admits taking the pipe from the billiard room, striking Ashcroft beside the library reading table, and returning the weapon afterward. His clock-checking story concealed those trips.",
       "type": "Trace",
       "kind": "Testimony",
       "source": "Professor Plum · follow-up interview"
@@ -602,26 +606,26 @@
     {
       "id": "scarlet",
       "name": "Miss Scarlet",
-      "greeting": "Edmund invited us for dinner, then spent the evening threatening people. Ask what you need. I want this over before dawn.",
+      "greeting": "Edmund promised dinner and a look at his paintings. Instead, we got threats between courses. Go on, then. What do you want to know?",
       "topics": [
         {
           "id": "whereabouts",
-          "prompt": "Where were you during the blackout?",
-          "reply": "I was at the lounge piano from 9:05 until the scream. Mrs. Peacock joined me at 9:10; we stayed together.",
+          "prompt": "Where were you when the lights went out?",
+          "reply": "At the lounge piano. I started playing around 9:05; Mrs. Peacock joined me at ten past. We stayed there until the scream. Ask her.",
           "clue": "scarlet_account",
           "requires": []
         },
         {
           "id": "victim",
-          "prompt": "Why did Ashcroft invite you?",
-          "reply": "I was buying his late wife’s paintings. He raised the price over dinner, and I was furious. That is hardly a reason to kill him.",
+          "prompt": "What brought you to Ashcroft’s dinner?",
+          "reply": "His late wife’s paintings. We had agreed on a price, then over dinner he doubled it. I told him exactly what I thought of that. Loudly, I am afraid.",
           "clue": null,
           "requires": []
         },
         {
           "id": "movement",
-          "prompt": "Did anyone leave the dining room?",
-          "reply": "At about 9:10 I saw Mustard leave toward the conservatory. He said he needed air. I did not see him return.",
+          "prompt": "These boots were in the conservatory. Did you see Mustard go there?",
+          "reply": "Yes. About ten past nine, he crossed the hall toward the conservatory. I could see him through the lounge doorway. Said he needed some air. In this weather? I remember thinking that was odd.",
           "clue": "mustard_departure",
           "requires": [
             "boots"
@@ -632,26 +636,26 @@
     {
       "id": "mustard",
       "name": "Colonel Mustard",
-      "greeting": "Keep your questions brief. A storm and a dead host are quite enough unpleasantness for one evening.",
+      "greeting": "Shut the door, would you? This house is cold enough without everyone wandering about. Ask your questions. I have nothing to hide.",
       "topics": [
         {
           "id": "whereabouts",
-          "prompt": "Where were you at 9:15?",
-          "reply": "I stayed in the dining room after dinner. I never entered the study tonight.",
+          "prompt": "Where were you at a quarter past nine?",
+          "reply": "The dining room. I stayed there after dinner. I never entered the study tonight. You can write that down.",
           "clue": "mustard_account",
           "requires": []
         },
         {
           "id": "victim",
-          "prompt": "What business did you have with Ashcroft?",
-          "reply": "I administered his veterans’ charity. We disagreed about the accounts. A bookkeeping dispute, nothing more.",
+          "prompt": "What were you and Ashcroft arguing about?",
+          "reply": "Charity accounts. I administer the veterans’ fund; Edmund checks the books. He had questions about a few transfers. An accounting matter, that is all.",
           "clue": null,
           "requires": []
         },
         {
           "id": "cufflink",
-          "prompt": "Why was your cufflink in the study?",
-          "reply": "That is my crest. I must have lost it on an earlier visit. I certainly did not struggle with Edmund tonight.",
+          "prompt": "I found your cufflink caught in Ashcroft’s desk. How did it get there?",
+          "reply": "Yes, that is my regimental crest. I have visited that study dozens of times. It could have come off on any of them. Finding a cufflink does not tell you when it was lost.",
           "clue": "cufflink_response",
           "requires": [
             "cufflink"
@@ -659,8 +663,8 @@
         },
         {
           "id": "fund",
-          "prompt": "What about the ultimatum and missing funds?",
-          "reply": "I borrowed the money. I meant to replace it. Edmund would not listen; he said he would ruin me by morning.",
+          "prompt": "The ledger shows missing money. Was Ashcroft going to expose you?",
+          "reply": "I borrowed it. I had every intention of putting it back. Edmund gave me until morning, then wrote that damned announcement into the programme. He was going to tell them all tonight.",
           "clue": "fund_admission",
           "requires": [
             "blackmail_letter",
@@ -669,8 +673,8 @@
         },
         {
           "id": "passage",
-          "prompt": "Your boot matches the passage print. Explain.",
-          "reply": "I used the conservatory passage to speak with Ashcroft about the charity. I lied about staying at dinner, but that visit was in the study, not the library.",
+          "prompt": "You said you stayed at dinner. Why does your boot match the passage print?",
+          "reply": "All right. I went through the passage just after ten past nine. Edmund and I argued in the study. I caught my cuff on his desk and knocked a candlestick against it. I hid the thing under the sideboard when I came back. Shameful, yes. But he was alive when I left, and he was found in the library.",
           "clue": "passage_admission",
           "requires": [
             "passage_tracks",
@@ -683,26 +687,26 @@
     {
       "id": "white",
       "name": "Mrs. White",
-      "greeting": "I have kept this house for twenty years. Tonight even the walls sound restless. Still, people do more harm than ghosts.",
+      "greeting": "Twenty years I have kept this house running. I know which floorboards creak and which doors stick. Tonight, everyone would rather blame the ghosts.",
       "topics": [
         {
           "id": "whereabouts",
-          "prompt": "Where were you when the lights went out?",
-          "reply": "In the kitchen with Mr. Green. He was helping lift the kettle when the lights failed.",
+          "prompt": "Who was with you during the blackout?",
+          "reply": "Mr. Green. We were in the kitchen getting the tea ready. He had both hands on that heavy kettle when the lights failed. We stayed together until the scream.",
           "clue": "white_account",
           "requires": []
         },
         {
           "id": "victim",
-          "prompt": "How did you get along with Ashcroft?",
-          "reply": "He was selling the estate. I would have lost my job. But he had written me a reference, and I was already packing.",
+          "prompt": "What would selling the estate have meant for you?",
+          "reply": "My job gone, and my room with it. I was angry, of course I was. But he had written me a reference. There were other houses. I had already started packing.",
           "clue": null,
           "requires": []
         },
         {
           "id": "candlestick",
-          "prompt": "When did you last see both candlesticks?",
-          "reply": "Both candlesticks were on the dinner table when I cleared the plates at 9:05. At 9:18 I passed the library and saw the chair overturned, but I did not go in.",
+          "prompt": "When did you last see both candlesticks on the table?",
+          "reply": "Five past nine, when I cleared the plates. Both were there. Mr. Green and I stayed in the kitchen afterward, right through the blackout. I did not see who took one.",
           "clue": "candlestick_timing",
           "requires": [
             "candlestick"
@@ -710,8 +714,8 @@
         },
         {
           "id": "haunting",
-          "prompt": "Do you know about the hidden passage?",
-          "reply": "The family called it the ghost walk. It connects the conservatory to the study. Mustard used it on earlier visits to discuss the charity privately.",
+          "prompt": "What can you tell me about the hidden passage?",
+          "reply": "The ghost walk, the family called it. Conservatory to study, behind the library wall. The colonel knew it well enough. Mr. Ashcroft used to let him in that way for their private charity meetings.",
           "clue": "passage_knowledge",
           "requires": [
             "passage_latch"
@@ -722,19 +726,19 @@
     {
       "id": "green",
       "name": "Mr. Green",
-      "greeting": "I know what everyone thinks about my debts. Check the papers before you decide who I am.",
+      "greeting": "You have heard about the debt, I suppose. Everyone has. Before you make up your mind about me, at least hear what happened tonight.",
       "topics": [
         {
           "id": "whereabouts",
-          "prompt": "Can anyone confirm your whereabouts?",
-          "reply": "Mrs. White. I helped her in the kitchen from about 9:10 until we heard the scream.",
+          "prompt": "Can anyone confirm where you were?",
+          "reply": "Mrs. White can. I went to the kitchen around ten past nine to help with the tea. I was still there when the power failed. Neither of us left until we heard the scream.",
           "clue": "green_account",
           "requires": []
         },
         {
           "id": "debt",
-          "prompt": "Was your debt a reason to threaten Ashcroft?",
-          "reply": "It was paid at 8:45. He signed the receipt himself. I came to dinner owing him nothing.",
+          "prompt": "This receipt says your debt was paid. Is that right?",
+          "reply": "Eight forty-five. Every penny, and his signature underneath. I kept asking him for a receipt because I knew what people would say. For once, that seems to have been sensible.",
           "clue": "debt_response",
           "requires": [
             "receipt"
@@ -742,8 +746,8 @@
         },
         {
           "id": "jacket",
-          "prompt": "Did you notice Mustard’s jacket?",
-          "reply": "He took it off after the scream. I noticed a rip in that violet sleeve. It was whole when he arrived for dinner.",
+          "prompt": "Was Mustard’s sleeve already torn when he arrived?",
+          "reply": "No. I noticed the jacket at dinner; rather hard to miss that violet wool. After the scream, he came into the hall and took it off. That was when I saw the rip.",
           "clue": "fresh_tear",
           "requires": [
             "torn_sleeve"
@@ -754,26 +758,26 @@
     {
       "id": "peacock",
       "name": "Mrs. Peacock",
-      "greeting": "Edmund loved a captive audience. Now the storm has made us exactly that. I will tell you what I saw.",
+      "greeting": "Edmund always did enjoy making his guests uncomfortable. I never imagined the evening would end like this. Sit down. My hands are still shaking.",
       "topics": [
         {
           "id": "whereabouts",
-          "prompt": "Where did you spend the evening?",
-          "reply": "With Miss Scarlet at the lounge piano after 9:10. When the lights went out, we held hands until they came back.",
+          "prompt": "Were you with Miss Scarlet throughout the blackout?",
+          "reply": "Yes. I joined her at the piano at ten past nine and stayed until the scream. When the room went dark, I caught her hand. Neither of us let go until the lights returned.",
           "clue": "peacock_account",
           "requires": []
         },
         {
           "id": "victim",
-          "prompt": "Did you have a disagreement with Ashcroft?",
-          "reply": "He threatened to withdraw his donation to my hospital. Cruel, yes. But the hospital could survive without his money.",
+          "prompt": "Did Ashcroft threaten to withdraw his hospital donation?",
+          "reply": "At dinner, in front of everyone. He knew we were counting on it. I was humiliated, and furious with him. But I had other donors to call in the morning. I still do.",
           "clue": null,
           "requires": []
         },
         {
           "id": "sound",
-          "prompt": "What did you hear during the blackout?",
-          "reply": "One heavy thud came from the library as the clock struck 9:15. Then I heard quick steps toward the billiard room.",
+          "prompt": "This watch stopped at 9:15. Did you hear anything around then?",
+          "reply": "The clock had just struck the quarter when I heard a heavy thud from the library. Then quick footsteps along the south corridor, toward the billiard room. I could hear them even over the rain.",
           "clue": "thud",
           "requires": [
             "stopped_watch"
@@ -784,26 +788,26 @@
     {
       "id": "plum",
       "name": "Professor Plum",
-      "greeting": "I was reading in the library. The dead deserve facts, so let us distinguish observations from rumors.",
+      "greeting": "Forgive me. I keep reaching for my watch, and of course it has stopped. Ask me what you need. I will try to be precise.",
       "topics": [
         {
           "id": "whereabouts",
-          "prompt": "What happened during the blackout?",
-          "reply": "I was in the library until the blackout. I went to the billiard room to check the clock, then returned when I heard the impact. My watch stopped at 9:15.",
+          "prompt": "What do you remember about the blackout?",
+          "reply": "I was in the library until the lights failed. My watch fell; I went to the billiard room to check the clock. Then I heard the impact and came back. No, I did not see anyone pass me in the corridor.",
           "clue": "plum_account",
           "requires": []
         },
         {
           "id": "victim",
-          "prompt": "Why were you invited here?",
-          "reply": "Ashcroft owned letters central to my research and refused to let me publish them. He said he would destroy them that night. We argued before dinner.",
+          "prompt": "What did you need from Ashcroft?",
+          "reply": "The family letters. Years of work, and he knew it. At dinner he told me he would burn them that very night. He said some histories were better forgotten. Imagine hearing that after everything I had put into the research.",
           "clue": null,
           "requires": []
         },
         {
           "id": "injury",
-          "prompt": "What did you observe when the body was found?",
-          "reply": "A broad injury at the back of the head. A heavy blunt object would fit what I saw.",
+          "prompt": "You saw the body. What did you notice about the injury?",
+          "reply": "A broad injury at the back of his head. A heavy, blunt object would fit. No, I cannot tell you which one from the injury alone. I have already told you everything I observed.",
           "clue": "injury",
           "requires": [
             "library_scene"
@@ -811,8 +815,8 @@
         },
         {
           "id": "fiber",
-          "prompt": "Does this fiber resemble the torn sleeve?",
-          "reply": "The fiber on the candlestick and Mustard’s torn sleeve appear to be the same violet wool. Compare that with the cufflink in the study.",
+          "prompt": "Does the wool on this candlestick match Mustard’s torn sleeve?",
+          "reply": "The color and weave look alike. That suggests contact with his jacket, yes. But it does not tell us when it happened, or make the candlestick a murder weapon. Keep the scene of the death in mind.",
           "clue": "fiber_comparison",
           "requires": [
             "candlestick",
@@ -821,8 +825,8 @@
         },
         {
           "id": "pipe_confrontation",
-          "prompt": "Your notes, the pipe, and the library scene place you there. What happened?",
-          "reply": "Ashcroft was going to destroy the letters. I went back to the library and struck him with the pipe. I returned it to the billiard room and claimed I had only gone there to check the clock. I wanted the letters more than I feared the truth.",
+          "prompt": "Your note says “before 9:15.” The pipe matches the table damage. Why did you go to the billiard room?",
+          "reply": "Not to check the clock. To get the pipe. Edmund was by the reading table with the letters, and I thought he was about to burn them. I struck him, then put the pipe back. That story about the clock was all I could think of. Years spent piecing together other people’s lives, and I destroyed his in a moment.",
           "clue": "plum_confession",
           "requires": [
             "lead_pipe",
@@ -864,6 +868,6 @@
     "suspect": "plum",
     "weapon": "lead_pipe",
     "room": "library",
-    "explanation": "Professor Plum killed Edmund Ashcroft in the library at about 9:15 with the lead pipe. Ashcroft intended to destroy letters Plum needed for his research. Plum’s watch, marked notebook, the disturbed library scene, and the pipe connect him to the murder; his claim that he only went to the billiard room to check the clock conceals the attack. Mustard’s theft, cufflink, and passage use are real but separate events in the study."
+    "explanation": "Professor Plum killed Edmund Ashcroft in the library with the lead pipe at about 9:15. Ashcroft had threatened to burn the letters on which Plum’s research depended. The notebook records that threat and Plum’s intention to retrieve them before the quarter hour. The handled pipe bears blood and matches the fresh groove in the reading table; the stopped watch and Peacock’s account place the attack during the blackout. Plum claimed he went to the billiard room to check the clock, but his final account admits fetching the pipe and returning it after the blow. The muddy mark toward the south corridor supports that route. Mustard’s theft and his argument with Ashcroft in the study explain the cufflink, bootprint, and candlestick fiber. Those clues expose a different secret, not the library murder."
   }
 }

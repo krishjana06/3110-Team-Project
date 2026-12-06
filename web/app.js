@@ -494,6 +494,26 @@ function fillSelect(id, items) {
   }
 }
 
+function updateAccusation() {
+  const fields = ["accused", "weapon", "location"].map((id) => document.getElementById(id));
+  const missing = fields.filter((field) => !field.value).map((field) => ({ accused: "a suspect", weapon: "a weapon", location: "a room" })[field.id]);
+  const complete = missing.length === 0;
+  const solved = Boolean(currentState?.ending);
+  fields.forEach((field) => { field.disabled = busy || solved; });
+  const [suspect, weapon, room] = fields.map((field) => field.value ? field.selectedOptions[0].textContent : null);
+  document.querySelector("#accusation-summary").textContent = fields.some((field) => field.value)
+    ? `${suspect || "Someone"} killed Edmund Ashcroft with the ${(weapon || "[weapon]").toLowerCase()} in the ${room || "[room]"}.`
+    : "Your accusation will appear here as you choose.";
+  document.querySelector("#accusation-help").textContent = solved ? "Case solved. Read the full explanation below."
+    : busy ? "Updating the case…"
+    : complete ? "Ready to submit. You can try again if your theory does not fit."
+    : `Still needed: ${missing.join(", ")}.`;
+  const submit = document.querySelector(".accuse-button");
+  submit.disabled = busy || !currentState || !complete || solved;
+  submit.textContent = solved ? "Case solved" : "Submit accusation";
+  document.querySelector("#accusation-form").setAttribute("aria-busy", String(busy));
+}
+
 function renderNotice(message) {
   clearTimeout(noticeTimer);
   notice.textContent = message || "";
@@ -507,6 +527,7 @@ function setBusy(value) {
   document.querySelectorAll(".room, .character-card, .question").forEach((button) => {
     button.disabled = value || button.dataset.locked === "true";
   });
+  updateAccusation();
 }
 
 function render(state) {
@@ -621,9 +642,16 @@ evidenceFilter.addEventListener("change", () => {
   if (currentState) renderEvidence(currentState.evidence, currentState.newEvidence);
 });
 
-document.querySelector("#accusation-form").addEventListener("submit", (event) => {
+document.querySelector("#accusation-form").addEventListener("change", () => {
+  document.querySelector("#accusation-feedback").hidden = true;
+  updateAccusation();
+});
+
+document.querySelector("#accusation-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  requestState("/api/accuse", {
+  if (busy || !currentState || currentState.ending || !event.currentTarget.reportValidity()) return;
+  document.querySelector("#accusation-feedback").hidden = true;
+  const result = await requestState("/api/accuse", {
     room: selectedRoom, suspect: selectedCharacter || "",
     accused: document.querySelector("#accused").value,
     weapon: document.querySelector("#weapon").value,
@@ -633,6 +661,11 @@ document.querySelector("#accusation-form").addEventListener("submit", (event) =>
     feedback.textContent = state.notice;
     feedback.hidden = false;
   });
+  if (!result) {
+    const feedback = document.querySelector("#accusation-feedback");
+    feedback.textContent = "Your accusation could not be checked. Your choices are saved here; try submitting again.";
+    feedback.hidden = false;
+  }
 });
 
 wireTabs("[data-view]", selectWorkspace, "view");
@@ -646,6 +679,10 @@ document.querySelector("#review-evidence").addEventListener("click", () => {
   selectWorkspace("evidence");
   selectDossier("evidence");
   document.querySelector("#dossier-evidence-tab").focus();
+});
+document.querySelector("#return-to-house").addEventListener("click", () => {
+  selectWorkspace("house");
+  document.querySelector("#tab-house").focus();
 });
 const briefing = document.querySelector("#briefing-dialog");
 document.querySelector("#briefing-open").addEventListener("click", () => briefing.showModal());
