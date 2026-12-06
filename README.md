@@ -54,9 +54,14 @@ new artwork routes are available.
 - Submit a suspect, weapon, and room in the accusation form. An incorrect
   accusation allows further investigation; solving the case reveals the explanation.
 
-Progress is shared by browsers connected to this local server and remains in
-memory until the server stops. Refreshing preserves it; restarting begins a new
-case. Disk saving and separate player sessions are not implemented.
+The game saves itself after every action to `save.json` in the repository
+root, and picks up where it left off when the server starts again. Use **New
+game** next to the case briefing to start over. Set `SAVE_FILE` to choose a
+different file, or to the empty string (`SAVE_FILE= dune exec bin/main.exe`)
+to turn saving off. A save that is corrupted or no longer matches
+`data/case.json` is not loaded: the server prints why, moves it to
+`save.json.bad`, and starts a new game. Progress is shared by every browser
+connected to the server; separate player sessions are not implemented.
 
 The existing terminal interview interface remains available:
 
@@ -82,8 +87,13 @@ and accusations are part of the browser game.
 - `lib/dialogue.ml` / `.mli`: immutable interview state machine. Topic `requires`
   lists use the same clue IDs as object discoveries; `clue` records a new
   witness statement when the question is answered.
-- `bin/main.ml`: local Lwt HTTP server, shared investigation state, searchable
-  objects, journal, and accusation handling.
+- `lib/state.ml` / `.mli`: the whole investigation as one immutable value
+  (clues, interviews, the house, the journal, the ending), every action that
+  changes it, and saving and loading it as JSON, including refusing corrupted
+  or out-of-date saves.
+- `bin/main.ml`: local Lwt HTTP server. It holds the current `State.t`, turns
+  requests into `State` actions and the result into JSON, and saves after
+  every action.
 - `web/assets/`: a code-native SVG floor plan and an original generated portrait
   atlas, with the portrait prompt and provenance in `ARTWORK.md`. Room hotspots
   in `web/app.js` align with the SVG plan.
@@ -92,6 +102,8 @@ and accusations are part of the browser game.
 - `test/workspace_test.cjs`: browser-DOM integration checks against a fresh
   server (requires a temporary jsdom installation; see `test/README.md`).
 - `test/case_test.ml`: case validation and interview progression checks.
+- `test/state_suite.ml`: game state actions, save round trips, resuming, and
+  refusal of corrupted and out-of-date saves.
 - `test/playthrough.py`: complete HTTP playthrough, including repeat discoveries,
   locked searches, cross-suspect evidence, six weapons, and the ending.
 
@@ -99,8 +111,8 @@ Story changes can be made in `data/case.json` without changing OCaml or
 JavaScript. Restart the server to load them. Unknown clue IDs fail with a
 specific error at startup. Keep object and dialogue IDs stable while editing.
 
-The API serves `/api/state`, `/api/move`, `/api/ask`, `/api/inspect`, and
-`/api/accuse`. The player's location is kept by the server; `/api/inspect`
+The API serves `/api/state`, `/api/move`, `/api/ask`, `/api/inspect`,
+`/api/accuse`, and `/api/new-game`. The player's location is kept by the server; `/api/inspect`
 refuses objects in any other room.
 Evidence descriptions and interview transcripts are returned in the case state;
 the solution is returned only after a correct accusation.

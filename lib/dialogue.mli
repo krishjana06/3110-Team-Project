@@ -101,3 +101,17 @@ val add_clues : session -> string list -> session
     changes nothing the second time. This is how a discovery made elsewhere —
     inspecting an object, or questioning a different suspect — reaches this
     interview and opens the questions that depend on it. *)
+
+val asked : session -> string list
+(** [asked session] is the identifier of every question answered in
+    [session], in the order they were asked. Refused questions are not
+    included. *)
+
+val resume : suspect -> asked:string list -> clues:string list -> session
+(** [resume suspect ~asked ~clues] is an interview with [suspect] in which the
+    questions [asked] have already been answered, in that order, and the player
+    holds [clues]. It is how a saved game is picked up again; nothing is
+    re-asked, so no clue is granted.
+    @raise Invalid_argument
+      if a question in [asked] is not one of [suspect]'s topics or appears
+      twice. *)

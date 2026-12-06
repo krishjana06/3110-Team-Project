@@ -220,7 +220,7 @@ dialog p { font-size: .9375rem; line-height: 1.8; }
   .case-heading { gap: 8px; }
   .case-heading h1 { font-size: 26px; }
   .case-time { display: none; }
-  .case-tools { gap: 0; }
+  .case-tools { gap: 12px; }
   .text-button { font-size: .75rem; }
   .character-card { flex-basis: 176px; }
   .house-view { grid-template-columns: 1fr; grid-template-rows: minmax(0, .95fr) minmax(0, 1.05fr); gap: 12px; }

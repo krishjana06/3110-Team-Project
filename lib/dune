@@ -12,3 +12,8 @@
  (name house)
  (modules house)
  (libraries case))
+
+(library
+ (name state)
+ (modules state)
+ (libraries case dialogue house yojson))
