@@ -146,11 +146,16 @@ select { appearance: none; font-size: .875rem; border: 1px solid #c4a47a35; bord
 select:hover { border-color: #c4a47a80; }
 .dossier-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding: 0 4px 24px; scrollbar-width: thin; }
 .view-description { color: #a99d8b; font-size: .875rem; margin: 0 0 24px; }
-.evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: start; }
-.empty-evidence { grid-column: 1 / -1; display: flex; gap: 12px; color: #b1a697; padding: 24px 0; max-width: 520px; }
+.evidence-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.evidence-box { min-width: 0; padding: 16px; background: #211f1c; border: 1px solid #c4a47a30; border-radius: 4px; }
+.evidence-box-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #c4a47a24; }
+.evidence-box-heading h2 { margin: 0; color: #dfc7a4; font: 500 .875rem/1.4 Georgia, serif; }
+.evidence-box-count { min-width: 24px; padding: 1px 7px; border-radius: 10px; color: #d3bc99; background: #c4a47a18; text-align: center; font-size: .6875rem; }
+.evidence-box-list { display: grid; gap: 12px; }
+.empty-evidence { display: flex; gap: 10px; color: #b1a697; padding: 10px 0; }
 .empty-evidence .ui-icon { color: #bfa582; }
 .empty-evidence p { margin: 0; font-size: .875rem; }
-.evidence-card { position: relative; padding: 20px; background: #28251f; border: 1px solid #c4a47a24; border-radius: 3px; box-shadow: 0 3px 6px #0002; transition: transform .18s, border-color .18s; }
+.evidence-card { position: relative; padding: 16px; background: #28251f; border: 1px solid #c4a47a24; border-radius: 3px; box-shadow: 0 3px 6px #0002; transition: transform .18s, border-color .18s; }
 .evidence-card:hover { transform: translateY(-2px); border-color: #c4a47a50; }
 .evidence-card.is-new { border-color: #c4a47a90; }
 .evidence-meta { display: flex; align-items: center; gap: 8px; color: #bca68a; font-size: .6875rem; }
@@ -204,6 +209,7 @@ dialog p { font-size: .9375rem; line-height: 1.8; }
   .map-panel { padding: 16px; }
   .panel-toolbar h2 span { display: none; }
   .room-hint { display: none; }
+  .evidence-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .app-shell { gap: 12px; padding: 12px 16px 8px; }
@@ -240,7 +246,7 @@ dialog p { font-size: .9375rem; line-height: 1.8; }
   .dossier-tabs button { font-size: .75rem; padding: 8px; }
   .filter-label { font-size: .75rem; margin-left: auto; }
   .filter-label select { padding: 6px 28px 6px 8px; font-size: .75rem; }
-  .evidence-grid { grid-template-columns: 1fr; }
+  .evidence-boxes { grid-template-columns: 1fr; }
   .accusation-scroll { padding: 20px; }
   .accusation-layout { grid-template-columns: 1fr; gap: 24px; }
   .accusation-intro h2 { font-size: 22px; }

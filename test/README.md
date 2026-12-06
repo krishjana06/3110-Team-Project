@@ -9,7 +9,7 @@ dune test
 This runs everything below. No network, no server, and no packages outside the
 OPAM switch are needed.
 
-### `test/case_suite.ml` — OUnit2, 33 checks
+### `test/case_suite.ml` — OUnit2, 34 checks
 
 The main suite. It covers four areas:
 
@@ -99,10 +99,10 @@ check were confirmed against deliberately broken copies of the project:
 
 | Mutation | Result |
 | --- | --- |
-| Added a clue to `data/case.json` that nothing yields | `every clue in the case can be found` and `the case can be solved starting from nothing` both failed; the other 31 passed |
+| Added a clue to `data/case.json` that nothing yields | `every clue in the case can be found` and `the case can be solved starting from nothing` both failed; the other 32 passed |
 | `House.haunt` no longer checks whether an event already fired | `an event fires only once`, `an event waits for its clue`, and `starting-room events wait for haunt` failed; the other 24 house checks passed |
 | `House.passage_open` returns `true` always | `hallways join their rooms`, `a hallway is preferred to a passage`, `refused moves change nothing`, and `the ghost walk opens with the portrait latch` failed; the other 23 passed |
-| Changed `Case.unlocked` to return `true` always | `an object stays locked until every requirement is held` and `the hidden passage stays shut until the portrait is examined` both failed; the other 31 passed |
+| Changed `Case.unlocked` to return `true` always | `an object stays locked until every requirement is held` and `the hidden passage stays shut until the portrait is examined` both failed; the other 32 passed |
 
 | `House.start_rooms` returns every room, ignoring hallways | `start rooms are on a hallway` and `a random start draws every start room` failed; the other 30 house checks passed |
 

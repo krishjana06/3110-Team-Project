@@ -73,6 +73,10 @@ let every_object () =
       List.map (fun (o : Case.object_) -> (r, o)) r.objects)
     Case.data.rooms
 
+let authored_text text =
+  let text = String.trim text in
+  text <> "" && text.[0] <> '['
+
 (* ------------------------------------------------------------------ *)
 (* Loading and validating a case file                                   *)
 (* ------------------------------------------------------------------ *)
@@ -240,6 +244,10 @@ let test_question_opens_only_when_its_clues_are_held _ =
 let test_a_refused_question_changes_nothing _ =
   let mustard = suspect_named "mustard" in
   let session = Dialogue.start mustard in
+  let open_before =
+    List.map (fun (topic : Dialogue.topic) -> topic.id)
+      (Dialogue.available_topics session)
+  in
   let after, result = Dialogue.ask session "cufflink" in
   (match result with
   | Dialogue.Locked clue ->
@@ -250,11 +258,19 @@ let test_a_refused_question_changes_nothing _ =
     ~printer:string_list_printer [] (Dialogue.clues after);
   assert_bool "and does not count as having been asked"
     (not (topic_is_open "cufflink" after));
+  assert_equal ~msg:"a locked question leaves every open question unchanged"
+    ~printer:string_list_printer open_before
+    (List.map (fun (topic : Dialogue.topic) -> topic.id)
+       (Dialogue.available_topics after));
   let after, result = Dialogue.ask session "no_such_question" in
   assert_equal ~msg:"an unknown question is reported as such"
     Dialogue.Unknown_topic result;
   assert_equal ~msg:"and changes nothing" ~printer:string_list_printer []
-    (Dialogue.clues after)
+    (Dialogue.clues after);
+  assert_equal ~msg:"an unknown question leaves open topics unchanged"
+    ~printer:string_list_printer open_before
+    (List.map (fun (topic : Dialogue.topic) -> topic.id)
+       (Dialogue.available_topics after))
 
 let test_answering_records_the_question_and_its_clue _ =
   let mustard = suspect_named "mustard" in
@@ -283,18 +299,26 @@ let test_the_same_question_is_not_answered_twice _ =
       assert_bool "the player is told why" (String.length message > 0)
   | _ -> assert_failure "a repeated question should be refused");
   assert_equal ~msg:"and gains nothing a second time"
-    ~printer:string_list_printer (Dialogue.clues once) (Dialogue.clues twice)
+    ~printer:string_list_printer (Dialogue.clues once) (Dialogue.clues twice);
+  assert_bool "the already-asked topic stays unavailable"
+    (not (topic_is_open "cufflink" twice))
 
 let test_clues_are_recorded_once_each _ =
   let mustard = suspect_named "mustard" in
-  let session = Dialogue.start mustard in
+  let origin = Dialogue.start mustard in
   let session =
-    Dialogue.add_clues session [ "cufflink"; "cufflink"; "boots" ]
+    Dialogue.add_clues origin [ "cufflink"; "cufflink"; "boots" ]
   in
+  assert_equal ~msg:"adding clues returns a new session"
+    ~printer:string_list_printer [] (Dialogue.clues origin);
+  assert_bool "adding evidence does not mutate the source session"
+    (not (topic_is_open "cufflink" origin));
   assert_equal ~msg:"a clue found twice is held once"
     ~printer:string_list_printer
     [ "cufflink"; "boots" ]
     (Dialogue.clues session);
+  assert_bool "the new evidence opens Mustard's cufflink question"
+    (topic_is_open "cufflink" session);
   let session = Dialogue.add_clues session [ "boots"; "ledger" ] in
   assert_equal ~msg:"later discoveries append in the order they arrive"
     ~printer:string_list_printer
@@ -472,6 +496,55 @@ let test_every_suspect_can_be_asked_something_immediately _ =
         (Dialogue.available_topics session <> []))
     Dialogue.suspects
 
+let test_each_suspect_has_a_finished_opening_and_clue_gated_followup _ =
+  assert_equal ~msg:"the case has six suspects" ~printer:string_of_int 6
+    (List.length Dialogue.suspects);
+  List.iter
+    (fun (suspect : Dialogue.suspect) ->
+      assert_bool (suspect.name ^ " has an authored opening account")
+        (authored_text suspect.greeting);
+      List.iter
+        (fun (topic : Dialogue.topic) ->
+          assert_bool (suspect.name ^ " has an authored question: " ^ topic.id)
+            (authored_text topic.prompt);
+          assert_bool (suspect.name ^ " has an authored answer: " ^ topic.id)
+            (authored_text topic.reply))
+        suspect.topics;
+      let session = Dialogue.start suspect in
+      let whereabouts =
+        List.find_opt
+          (fun (topic : Dialogue.topic) -> topic.id = "whereabouts")
+          suspect.topics
+      in
+      match whereabouts with
+      | None -> assert_failure (suspect.name ^ " has no whereabouts account")
+      | Some topic ->
+          assert_bool (suspect.name ^ " can answer the opening account immediately")
+            (topic_is_open topic.id session);
+          assert_bool (suspect.name ^ " has an authored opening question")
+            (authored_text topic.prompt);
+          assert_bool (suspect.name ^ " has an authored opening answer")
+            (authored_text topic.reply);
+          let answered, result = Dialogue.ask session topic.id in
+          (match result with
+          | Dialogue.Replied { text; newly_found = Some clue } ->
+              assert_bool (suspect.name ^ " gives a substantive opening answer")
+                (authored_text text);
+              assert_bool (suspect.name ^ " records its testimony clue")
+                (Option.is_some (Case.find_clue clue))
+          | _ ->
+              assert_failure
+                (suspect.name ^ " should answer its opening account and record testimony"));
+          assert_bool (suspect.name ^ "'s opening question is spent once answered")
+            (not (topic_is_open topic.id answered));
+          assert_bool (suspect.name ^ " has an authored evidence-gated follow-up")
+            (List.exists
+               (fun (followup : Dialogue.topic) ->
+                 followup.requires <> [] && authored_text followup.prompt
+                 && authored_text followup.reply)
+               suspect.topics))
+    Dialogue.suspects
+
 (* ------------------------------------------------------------------ *)
 
 (** One test per planted fault, built from [rejection_tests] so that adding a
@@ -533,6 +606,8 @@ let suite =
            >:: test_every_requirement_can_be_satisfied;
            "every suspect can be asked something immediately"
            >:: test_every_suspect_can_be_asked_something_immediately;
+           "each suspect has a finished opening and evidence-gated follow-up"
+           >:: test_each_suspect_has_a_finished_opening_and_clue_gated_followup;
          ]
 
 let () = run_test_tt_main suite

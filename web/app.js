@@ -18,6 +18,23 @@ let lastInspectedObject = null;
 let noticeTimer;
 const roomObjects = document.querySelector("#room-objects");
 const evidenceFilter = document.querySelector("#evidence-filter");
+const evidenceGroups = [
+  {
+    id: "physical",
+    kinds: new Set(["Weapon", "Trace", "Discovery"]),
+    empty: "Search rooms to collect objects, traces, and physical discoveries.",
+  },
+  {
+    id: "records",
+    kinds: new Set(["Document", "Timeline"]),
+    empty: "Written records and timeline details will be filed here.",
+  },
+  {
+    id: "testimony",
+    kinds: new Set(["Testimony"]),
+    empty: "Interview the suspects to collect their accounts.",
+  },
+];
 
 async function getJson(path, params = {}) {
   const query = new URLSearchParams(params);
@@ -398,40 +415,49 @@ function renderHaunting(events) {
 }
 
 function renderEvidence(evidence, newEvidence = []) {
-  evidenceList.replaceChildren();
-  evidenceList.className = "evidence-grid";
   document.querySelector("#evidence-count").textContent = String(evidence.length);
   document.querySelector("#accusation-evidence-count").textContent = String(evidence.length);
   const visible = evidence.filter((clue) => evidenceFilter.value === "all" || clue.kind === evidenceFilter.value);
-  if (!visible.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-evidence";
-    const text = document.createElement("p");
-    text.textContent = evidence.length ? "No evidence of this type collected." : "No evidence collected. Search a room or interview a suspect to begin.";
-    empty.append(makeIcon("clue"), text);
-    evidenceList.append(empty);
-    return;
-  }
-  for (const clue of visible) {
-    const card = document.createElement("article");
-    card.className = `evidence-card${newEvidence.includes(clue.id) ? " is-new" : ""}`;
-    const meta = document.createElement("div");
-    meta.className = "evidence-meta";
-    meta.append(makeIcon(clue.kind === "Weapon" ? clue.id : clue.kind), document.createTextNode(clue.kind));
-    if (newEvidence.includes(clue.id)) {
-      const badge = document.createElement("span");
-      badge.textContent = "New";
-      meta.append(badge);
+  for (const group of evidenceGroups) {
+    const list = evidenceList.querySelector(`[data-evidence-group="${group.id}"]`);
+    const count = evidenceList.querySelector(`[data-evidence-count="${group.id}"]`);
+    const groupEvidence = visible.filter((clue) => group.kinds.has(clue.kind));
+    list.replaceChildren();
+    count.textContent = String(groupEvidence.length);
+
+    if (!groupEvidence.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-evidence";
+      const text = document.createElement("p");
+      text.textContent = evidenceFilter.value === "all"
+        ? group.empty
+        : "No evidence in this file matches the selected filter.";
+      empty.append(makeIcon("clue"), text);
+      list.append(empty);
+      continue;
     }
-    const title = document.createElement("h3");
-    title.textContent = clue.title;
-    const description = document.createElement("p");
-    description.textContent = clue.description;
-    const source = document.createElement("p");
-    source.className = "evidence-source";
-    source.textContent = clue.source;
-    card.append(meta, title, description, source);
-    evidenceList.append(card);
+
+    for (const clue of groupEvidence) {
+      const card = document.createElement("article");
+      card.className = `evidence-card${newEvidence.includes(clue.id) ? " is-new" : ""}`;
+      const meta = document.createElement("div");
+      meta.className = "evidence-meta";
+      meta.append(makeIcon(clue.kind === "Weapon" ? clue.id : clue.kind), document.createTextNode(clue.kind));
+      if (newEvidence.includes(clue.id)) {
+        const badge = document.createElement("span");
+        badge.textContent = "New";
+        meta.append(badge);
+      }
+      const title = document.createElement("h3");
+      title.textContent = clue.title;
+      const description = document.createElement("p");
+      description.textContent = clue.description;
+      const source = document.createElement("p");
+      source.className = "evidence-source";
+      source.textContent = clue.source;
+      card.append(meta, title, description, source);
+      list.append(card);
+    }
   }
 }
 
