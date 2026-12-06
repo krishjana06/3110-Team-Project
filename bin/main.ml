@@ -4,7 +4,19 @@ let sessions : (string * Dialogue.session) list ref = ref []
 let shared_clues : string list ref = ref []
 let history : Yojson.Basic.t list ref = ref []
 let ending : string option ref = ref None
-let house : House.t ref = ref (House.start Case.data)
+
+(** [initial_house ()] is where a new game begins: the room named by the
+    [START_ROOM] environment variable when it is set, so that tests and
+    demonstrations can pin it, and otherwise a room drawn at random from
+    {!House.start_rooms}. *)
+let initial_house () =
+  match Sys.getenv_opt "START_ROOM" with
+  | Some room when room <> "" -> (
+      try House.start_at Case.data room
+      with Invalid_argument _ -> failwith ("START_ROOM names no room of the case: " ^ room))
+  | _ -> House.random_start ~rng:(Random.State.make_self_init ()) Case.data
+
+let house : House.t ref = ref (initial_house ())
 
 let record_history speaker prompt text =
   history := !history @ [ `Assoc [ "speaker", `String speaker;
@@ -111,6 +123,19 @@ let hallway_between a b =
     (fun (h : Case.hallway) ->
       if List.mem a h.rooms && List.mem b h.rooms then Some h.name else None)
     Case.data.hallways
+
+(** [opening] is what the player is told when the game opens: where they
+    begin, and the haunted events that greeted them there. Those events fire
+    and are journaled as soon as the server starts, exactly as if the player
+    had just walked in. It is [None] once the player has done anything, so
+    refreshing the page before then shows the same welcome, and afterwards
+    shows none. *)
+let opening : (string * Case.event list) option ref =
+  let events, _ = haunt () in
+  ref (Some (Printf.sprintf "You begin your search in the %s." (room_name (House.location !house)), events))
+
+(** [act ()] records that the player has done something, ending the opening. *)
+let act () = opening := None
 
 let current_routes () = House.routes Case.data ~clues:!shared_clues (House.location !house)
 
@@ -219,6 +244,7 @@ let state_json ?(notice = "") ?(new_evidence = []) ?(haunting = []) character_id
       ("history", `List !history);
       ("ending", match !ending with None -> `Null | Some text -> json_string text);
       ("notice", json_string notice);
+      ("opening", match !opening with Some (text, _) -> json_string text | None -> `Null);
     ]
 
 let json_response ?(notice = "") ?(new_evidence = []) ?(haunting = []) params =
@@ -226,6 +252,7 @@ let json_response ?(notice = "") ?(new_evidence = []) ?(haunting = []) params =
     (state_json ~notice ~new_evidence ~haunting (param "suspect" params))
 
 let ask_response params =
+  act ();
   let new_evidence = ref [] in
   let notice =
     match (param "suspect" params, param "topic" params) with
@@ -252,6 +279,7 @@ let ask_response params =
   json_response ~notice ~new_evidence:(!new_evidence @ found) ~haunting params
 
 let inspect_response params =
+  act ();
   let new_evidence = ref [] in
   let here = current_room () in
   let notice =
@@ -292,6 +320,7 @@ let via_rooms destination =
   | last :: rest -> Some (String.concat ", " (List.rev rest) ^ ", or " ^ last)
 
 let move_response params =
+  act ();
   let haunting = ref [] and new_evidence = ref [] in
   let notice =
     match param "room" params with
@@ -345,6 +374,7 @@ let move_response params =
   json_response ~notice ~new_evidence:!new_evidence ~haunting:!haunting params
 
 let accuse_response params =
+  act ();
   let notice =
     match param "accused" params, param "weapon" params, param "location" params with
     | Some suspect, Some weapon, Some room
@@ -374,6 +404,13 @@ let rec find_project_root directory =
 let project_root = find_project_root (Sys.getcwd ())
 let asset name = read_file (Filename.concat (Filename.concat project_root "web") name)
 
+(** [state_response params] is the current state. Until the player first acts
+    it also carries the events of the starting room, so the page shows them on
+    arrival. *)
+let state_response params =
+  let haunting = match !opening with Some (_, events) -> events | None -> [] in
+  json_response ~haunting params
+
 let route target =
   let path = List.hd (String.split_on_char '?' target) in
   let params = query_params target in
@@ -383,7 +420,7 @@ let route target =
   | "/app.js" -> (200, "text/javascript; charset=utf-8", asset "app.js")
   | "/assets/estate-plan.svg" -> (200, "image/svg+xml; charset=utf-8", asset "assets/estate-plan.svg")
   | "/assets/suspect-portraits.png" -> (200, "image/png", asset "assets/suspect-portraits.png")
-  | "/api/state" -> (200, "application/json; charset=utf-8", json_response params)
+  | "/api/state" -> (200, "application/json; charset=utf-8", state_response params)
   | "/api/ask" -> (200, "application/json; charset=utf-8", ask_response params)
   | "/api/inspect" -> (200, "application/json; charset=utf-8", inspect_response params)
   | "/api/move" -> (200, "application/json; charset=utf-8", move_response params)
