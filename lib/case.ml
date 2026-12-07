@@ -109,7 +109,37 @@ let rec find_path directory =
     if parent = directory then failwith "Cannot find data/case.json. Run from the project directory."
     else find_path parent
 
-let data = load (find_path (Sys.getcwd ()))
+let select_case_path canonical_path =
+  let case_directory = Filename.concat (Filename.dirname canonical_path) "cases" in
+  let additional_cases =
+    if Sys.file_exists case_directory then
+      Sys.readdir case_directory
+      |> Array.to_list
+      |> List.filter (fun name -> Filename.check_suffix name ".json")
+      |> List.map (fun name ->
+             (Filename.remove_extension name, Filename.concat case_directory name))
+    else []
+  in
+  let cases = ("mustard", canonical_path) :: additional_cases in
+  let selected =
+    match Sys.getenv_opt "CASE_VARIANT" with
+    | Some requested ->
+        (match List.assoc_opt requested cases with
+        | Some path -> (requested, path)
+        | None ->
+            let names = List.map fst cases |> String.concat ", " in
+            failwith
+              (Printf.sprintf "Unknown CASE_VARIANT %S. Choose one of: %s" requested names))
+    | None ->
+        Random.self_init ();
+        List.nth cases (Random.int (List.length cases))
+  in
+  selected
+
+let data =
+  let canonical_path = find_path (Sys.getcwd ()) in
+  let _, selected_path = select_case_path canonical_path in
+  load selected_path
 let find_clue id = List.find_opt (fun (c : clue) -> c.id = id) data.clues
 let find_room id = List.find_opt (fun (r : room) -> r.id = id) data.rooms
 let find_object (room : room) id = List.find_opt (fun (o : object_) -> o.id = id) room.objects

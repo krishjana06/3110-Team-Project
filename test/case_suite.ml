@@ -487,6 +487,24 @@ let test_the_shipped_case_passes_its_own_validation _ =
   | exception Failure message ->
       assert_failure ("the shipped case is inconsistent: " ^ message)
 
+let test_all_case_variants_have_searchable_objects _ =
+  List.iter
+    (fun path ->
+      let case = Case.load path in
+      List.iter
+        (fun (room : Case.room) ->
+          List.iter
+            (fun (object_ : Case.object_) ->
+              let location = path ^ ": " ^ room.id ^ "/" ^ object_.id in
+              assert_bool (location ^ " has a visible search action")
+                (authored_text object_.name);
+              assert_bool (location ^ " has a discovery description")
+                (authored_text object_.description))
+            room.objects)
+        case.rooms)
+    [ "../data/case.json"; "../data/cases/white.json";
+      "../data/cases/plum.json" ]
+
 let test_every_suspect_can_be_asked_something_immediately _ =
   List.iter
     (fun (s : Dialogue.suspect) ->
@@ -598,6 +616,8 @@ let suite =
            (* Properties of the shipped case *)
            "the shipped case passes its own validation"
            >:: test_the_shipped_case_passes_its_own_validation;
+           "all case variants have searchable objects"
+           >:: test_all_case_variants_have_searchable_objects;
            "every clue in the case can be found"
            >:: test_every_clue_in_the_case_can_be_found;
            "the case can be solved starting from nothing"

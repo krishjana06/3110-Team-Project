@@ -9,7 +9,7 @@ dune test
 This runs everything below. No network, no server, and no packages outside the
 OPAM switch are needed.
 
-### `test/case_suite.ml` — OUnit2, 34 checks
+### `test/case_suite.ml` — OUnit2, 35 checks
 
 The main suite. It covers four areas:
 
@@ -47,6 +47,9 @@ obtained; and — the stronger version — a player starting with an empty noteb
 can reach every clue in some order, which rules out a clue reachable only
 through itself. Validation checks that referenced clues *exist*; it does not
 check that they can be *found*, so these are genuinely separate.
+
+All three shipped case variants must also load successfully and give every
+searchable object a visible action and a discovery description.
 
 Expected answers were derived from the case file and the rules by hand, not
 taken from program output.
@@ -156,6 +159,12 @@ Both checks follow a fixed route from the study, so pin the start room with
 `START_ROOM=study`; without it the game starts in a random room. Both also
 need a fresh game, so `SAVE_FILE=` (empty) turns saving off; otherwise the
 server would resume whatever `save.json` holds.
+CASE_VARIANT=mustard START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
+```
+
+Both checks use the Mustard case and follow a fixed route from the study, so
+pin the case with `CASE_VARIANT=mustard` and the start room with
+`START_ROOM=study`. Without these settings, both are selected at random.
 
 Then, in another shell:
 
@@ -179,7 +188,9 @@ NODE_PATH=/tmp/haunted-murder-ui-check/node_modules \
 
 Browser application checks against a fresh server: workspace and inspector
 tabs, keyboard navigation, suspect badges, clue-gated questions, evidence and
-journal retention, filters, and accusation inputs. jsdom is a development
+journal retention, filters, and accusation inputs. Accusation checks cover the
+live theory summary, incomplete choices, failed requests and retries, pending
+submission controls, returning to the house, and the solved state. jsdom is a development
 convenience only; the game itself needs no npm packages.
 
 Neither of these verifies visual layout or focus behavior in a real browser.

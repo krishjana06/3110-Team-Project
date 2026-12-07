@@ -17,7 +17,13 @@ dune exec bin/main.exe
 Open **http://127.0.0.1:8080** if the browser does not launch automatically.
 Use `NO_BROWSER=1 dune exec bin/main.exe` to skip automatic browser launch.
 If port 8080 is already in use, run `PORT=8081 dune exec bin/main.exe` and open
-`http://127.0.0.1:8081`. Each new game starts in a random room; set
+`http://127.0.0.1:8081`. Each server launch selects one of three authored,
+clue-consistent cases at random: Mustard in the Study, White in the Kitchen, or
+Plum in the Library. The selection is for the whole server session, so all
+browsers connected to it play the same case. A case can repeat on a later
+launch. Set `CASE_VARIANT=mustard`, `CASE_VARIANT=white`, or
+`CASE_VARIANT=plum` before launch to choose a reproducible case. Each new game
+also starts in a random room; set
 `START_ROOM` to a room id (for example `START_ROOM=study dune exec bin/main.exe`)
 to choose it instead. Restart a running server after backend changes so the
 new artwork routes are available.
@@ -74,9 +80,11 @@ and accusations are part of the browser game.
 
 ## Structure and story editing
 
-- `data/case.json`: storyline, room descriptions, searchable objects, all six
-  suspects' dialogue, evidence catalogue, weapons, and fixed solution. The
-  `solution` field is a spoiler for maintainers.
+- `data/case.json`: the Mustard case's storyline, room descriptions, searchable
+  objects, all six suspects' dialogue, evidence catalogue, weapons, and solution.
+  The authored White and Plum variants are in `data/cases/`. Each variant has
+  its own matching evidence, gated dialogue, and solution. The `solution` fields
+  are spoilers for maintainers.
 - `lib/case.ml`: loads the case and validates duplicate IDs, clue references,
   and solution references. Object `requires` lists gate searches. The optional
   `hallways`, `passages`, and `events` sections describe the house's layout,
@@ -107,7 +115,7 @@ and accusations are part of the browser game.
 - `test/playthrough.py`: complete HTTP playthrough, including repeat discoveries,
   locked searches, cross-suspect evidence, six weapons, and the ending.
 
-Story changes can be made in `data/case.json` without changing OCaml or
+Story changes can be made in a case JSON file without changing OCaml or
 JavaScript. Restart the server to load them. Unknown clue IDs fail with a
 specific error at startup. Keep object and dialogue IDs stable while editing.
 

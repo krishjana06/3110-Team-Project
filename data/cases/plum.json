@@ -1,0 +1,873 @@
+{
+  "title": "The Scholar’s Last Argument",
+  "intro": "At 9:15 p.m., lightning strikes and Ashcroft’s estate goes dark. Five minutes later, a scream draws you to the library. Your host, Edmund Ashcroft, is dead. A fallen oak blocks the road and the telephone line is down. You and the six suspects are trapped until morning. At dinner, Ashcroft hinted that he had secrets to reveal. Now someone has made sure he never will.",
+  "objective": "Find the killer, the weapon, and the room where Ashcroft was killed. Search the house, question all six suspects, and return with evidence to challenge their stories. Keep track of what you discover in Your evidence. When your theory fits, choose Make an accusation.",
+  "rooms": [
+    {
+      "id": "study",
+      "name": "Study",
+      "row": 1,
+      "col": 1,
+      "description": "Charity papers spill from a splintered desk drawer. Someone has searched this room in a hurry. The body was found elsewhere, but this disturbance may explain why the guests are so reluctant to talk.",
+      "objects": [
+        {
+          "id": "desk",
+          "name": "Search the writing desk",
+          "description": "A small brass cufflink bearing a regimental crest is caught in fresh splinters along the desk edge. Beneath the blotter, an unfinished letter is addressed to Colonel Mustard.",
+          "clue": "cufflink",
+          "requires": []
+        },
+        {
+          "id": "letter",
+          "name": "Read the unfinished letter",
+          "description": "“Colonel: repay the money taken from the veterans’ fund by morning, or I deliver the ledger to the police.” The letter is signed Edmund Ashcroft.",
+          "clue": "blackmail_letter",
+          "requires": []
+        },
+        {
+          "id": "panel",
+          "name": "Follow the hidden passage",
+          "description": "The passage runs from the conservatory to a panel beside the study fireplace. In its dust, a heavy bootprint has a triangular gap at the heel.",
+          "clue": "passage_tracks",
+          "requires": [
+            "passage_latch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Hall",
+      "row": 1,
+      "col": 3,
+      "description": "The front doors are bolted against the storm. Beyond them, a fallen oak blocks the only road. Three soft knocks seem to come from inside an old portrait.",
+      "objects": [
+        {
+          "id": "portrait",
+          "name": "Investigate the knocking portrait",
+          "description": "You trace the knocking to a loose shutter cord tapping inside the wall. As you free it, the portrait shifts, revealing a faded service diagram: a passage from the conservatory bookcase to the study fireplace, with the latch positions marked.",
+          "clue": "passage_latch",
+          "requires": []
+        },
+        {
+          "id": "clock",
+          "name": "Examine the hall clock",
+          "description": "The clock is running correctly. The guest book beside it records dinner at 8:30 and Ashcroft’s private appointments at 9:00.",
+          "clue": "appointments",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "lounge",
+      "name": "Lounge",
+      "row": 1,
+      "col": 5,
+      "description": "The last embers glow beneath a marble mantel. Miss Scarlet left her glass near the piano when the lights went out.",
+      "objects": [
+        {
+          "id": "revolver",
+          "name": "Inspect the revolver case",
+          "description": "The display revolver is still secured by its intact wax seal. All six chambers are empty, and there is no smell of fired powder.",
+          "clue": "revolver",
+          "requires": []
+        },
+        {
+          "id": "music",
+          "name": "Read the marked sheet music",
+          "description": "A penciled note on the music reads “9:10 — Peacock joins me.” The piano bench holds room for two.",
+          "clue": "piano_note",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "row": 3,
+      "col": 1,
+      "description": "Ashcroft’s covered body lies beside the library reading table. A chair is overturned and a bookcase has been pushed out of line. Plum’s open watch and notebook sit among the scattered papers.",
+      "objects": [
+        {
+          "id": "watch",
+          "name": "Examine the pocket watch",
+          "description": "An open pocket watch lies between two books. Its glass is cracked and its hands have stopped at 9:15. A fresh chip in the table edge suggests where it fell.",
+          "clue": "stopped_watch",
+          "requires": []
+        },
+        {
+          "id": "ledger",
+          "name": "Read the veterans’ ledger",
+          "description": "The accounts list transfers authorized by Mustard to a private account. Ashcroft has circled the missing funds in red.",
+          "clue": "ledger",
+          "requires": []
+        },
+        {
+          "id": "scene",
+          "clue": "library_scene",
+          "requires": [],
+          "name": "Examine the disturbed reading table",
+          "description": "A fresh groove dents the edge of the reading table. Beside it is a narrow smear of blood. A partial muddy shoe mark points toward the south corridor and the billiard room."
+        },
+        {
+          "id": "notes",
+          "clue": "plum_notes",
+          "requires": [],
+          "name": "Read Plum’s marked notebook",
+          "description": "Plum has underlined a sentence: “E.A. will burn the letters after dinner.” In the margin, a hurried note reads: “Retrieve them before 9:15.” The last page is creased and smudged."
+        }
+      ]
+    },
+    {
+      "id": "billiard",
+      "name": "Billiard Room",
+      "row": 3,
+      "col": 3,
+      "description": "An unfinished game waits under a swaying green lamp. A repair kit sits beside the radiator; the lead pipe has been moved from its usual rack.",
+      "objects": [
+        {
+          "id": "pipe",
+          "name": "Inspect the lead pipe",
+          "description": "A short lead pipe has been laid across the repair tray. Dust has been wiped from its middle, leaving the shape of a grip. A trace of blood remains at one end; its rounded edge resembles the fresh groove in the library table.",
+          "clue": "lead_pipe",
+          "requires": []
+        },
+        {
+          "id": "receipt",
+          "name": "Read the signed receipt",
+          "description": "Mr. Green signed for a loan repayment at 8:45. Ashcroft wrote “paid in full” underneath.",
+          "clue": "receipt",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "name": "Dining Room",
+      "row": 3,
+      "col": 5,
+      "description": "Dinner plates stand abandoned around the long table. One silver candlestick remains between the wine glasses; its partner is missing. Mustard’s violet jacket hangs over a chair.",
+      "objects": [
+        {
+          "id": "candlestick",
+          "name": "Look beneath the sideboard",
+          "description": "Behind the sideboard lies the missing candlestick. Its base is dented, and a violet wool fiber clings to a rough edge. There is old wax on the silver, but no visible blood.",
+          "clue": "candlestick",
+          "requires": []
+        },
+        {
+          "id": "place",
+          "name": "Examine Mustard’s place setting",
+          "description": "A regimental jacket hangs on Mustard’s chair. One cufflink is missing, and its violet wool sleeve has a fresh tear. The jacket itself stays where you found it.",
+          "clue": "torn_sleeve",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "conservatory",
+      "name": "Conservatory",
+      "row": 5,
+      "col": 1,
+      "description": "Rain drums on the glass roof. Mud crosses the tiles toward a bookcase that seems oddly shallow.",
+      "objects": [
+        {
+          "id": "rope",
+          "name": "Inspect the garden rope",
+          "description": "The coiled rope is wet with rain and green with plant sap. The loop around a hanging planter is still tied tightly.",
+          "clue": "rope",
+          "requires": []
+        },
+        {
+          "id": "boots",
+          "name": "Examine the muddy boots",
+          "description": "A pair of boots marked “C. Mustard” stands by the door. A triangular piece is missing from the left heel.",
+          "clue": "boots",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "ballroom",
+      "name": "Ballroom",
+      "row": 5,
+      "col": 3,
+      "description": "Chandeliers tremble whenever thunder rolls. A toolbox sits beside the mechanism of a silent mechanical organ.",
+      "objects": [
+        {
+          "id": "wrench",
+          "name": "Inspect the wrench",
+          "description": "The wrench fits the organ’s loose crank. It is covered in sticky oil, but the pale dust on its handle shows no recent grip.",
+          "clue": "wrench",
+          "requires": []
+        },
+        {
+          "id": "programme",
+          "name": "Read the evening programme",
+          "description": "Ashcroft invited everyone to hear a new recording at 9:30. A handwritten addition says he intended to make “an announcement about the fund.”",
+          "clue": "announcement",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "row": 5,
+      "col": 5,
+      "description": "Mrs. White’s kettle is still warm. A knife rack and a tray of unserved desserts sit beneath a single lamp.",
+      "objects": [
+        {
+          "id": "dagger",
+          "name": "Inspect the dagger",
+          "description": "The decorative dagger used to cut the cake is sticky with raspberry glaze. Mrs. White’s recipe card calls for exactly that filling.",
+          "clue": "dagger",
+          "requires": []
+        },
+        {
+          "id": "tray",
+          "name": "Examine the tea tray",
+          "description": "A tea order in Mrs. White’s hand reads “9:12 — Green helping with kettle.” Two used cups stand beside it.",
+          "clue": "tea_order",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "hallways": [
+    {
+      "id": "north_corridor",
+      "name": "North corridor",
+      "rooms": [
+        "study",
+        "hall",
+        "lounge",
+        "library",
+        "billiard",
+        "dining"
+      ]
+    },
+    {
+      "id": "south_corridor",
+      "name": "South corridor",
+      "rooms": [
+        "library",
+        "billiard",
+        "dining",
+        "conservatory",
+        "ballroom",
+        "kitchen"
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "ghost_walk",
+      "name": "The ghost walk",
+      "between": [
+        "study",
+        "conservatory"
+      ],
+      "requires": [
+        "passage_latch"
+      ],
+      "description": "You work the latch the portrait’s diagram showed you. The panel opens onto a narrow stone passage behind the library wall, cold and smelling of rain. Fresh mud runs the whole way between the conservatory bookcase and the study fireplace."
+    }
+  ],
+  "events": [
+    {
+      "id": "hall_knocking",
+      "room": "hall",
+      "name": "Knocking in the walls",
+      "requires": [],
+      "clue": null,
+      "text": "As you step into the hall, every candle leans the same way. Three slow knocks answer your footsteps from behind the old portrait, then stop the moment you turn toward it."
+    },
+    {
+      "id": "library_scrape",
+      "room": "library",
+      "name": "Something inside the wall",
+      "requires": [],
+      "clue": "wall_scrape",
+      "text": "The lamp gutters. From behind the shelves comes a slow scrape, like a boot dragged over stone, moving along the inside of the outer wall toward the study. When the light steadies, the sound is gone."
+    },
+    {
+      "id": "conservatory_draft",
+      "room": "conservatory",
+      "name": "The bookcase breathes",
+      "requires": [],
+      "clue": "cold_draft",
+      "text": "Lightning whitens the glass roof. In the flash the shallow bookcase seems to breathe: a cold draft stirs the ferns beside it and carries the smell of old stone, though every window is shut."
+    },
+    {
+      "id": "study_echo",
+      "room": "study",
+      "name": "Footsteps in the passage",
+      "requires": [
+        "passage_tracks"
+      ],
+      "clue": null,
+      "text": "As you step back from the panel, it swings shut with a soft click. Footsteps seem to retreat down the dark passage, then fade. It is only your own echo, but someone walked that passage tonight in heavier boots than yours."
+    }
+  ],
+  "clues": [
+    {
+      "id": "cufflink",
+      "title": "Regimental cufflink",
+      "kind": "Trace",
+      "source": "Study · writing desk",
+      "description": "A brass cufflink bearing Colonel Mustard’s regimental crest was caught in the freshly splintered desk."
+    },
+    {
+      "id": "blackmail_letter",
+      "title": "Ashcroft’s ultimatum",
+      "kind": "Document",
+      "source": "Study · unfinished letter",
+      "description": "Ashcroft planned to report Mustard’s theft from the veterans’ fund the following morning. The letter was found in his study, away from the library murder scene."
+    },
+    {
+      "id": "passage_tracks",
+      "title": "A distinctive bootprint",
+      "kind": "Trace",
+      "source": "Study · hidden passage",
+      "description": "A fresh bootprint leads into the study from the conservatory. Its heel has a triangular gap. The print shows Mustard entered the study, but does not place him in the library."
+    },
+    {
+      "id": "passage_latch",
+      "title": "The portrait’s secret",
+      "kind": "Discovery",
+      "source": "Hall · portrait",
+      "description": "The knocking comes from a shutter cord. A diagram shows how to open the hidden passage between the conservatory and study."
+    },
+    {
+      "id": "appointments",
+      "title": "Private appointments",
+      "kind": "Document",
+      "source": "Hall · guest book",
+      "description": "Ashcroft arranged to see each guest privately after dinner, beginning at 9:00 p.m."
+    },
+    {
+      "id": "revolver",
+      "title": "Revolver",
+      "kind": "Weapon",
+      "source": "Lounge · display case",
+      "description": "The unloaded revolver remains behind an intact wax seal. There is no evidence that it was fired."
+    },
+    {
+      "id": "piano_note",
+      "title": "A penciled time",
+      "kind": "Document",
+      "source": "Lounge · piano",
+      "description": "Scarlet’s sheet music records Mrs. Peacock joining her at the piano at 9:10. A note alone is not independent proof."
+    },
+    {
+      "id": "stopped_watch",
+      "title": "The stopped watch",
+      "kind": "Timeline",
+      "source": "Library · reading table",
+      "description": "Plum’s watch stopped at 9:15 during the blackout, shortly before Ashcroft was discovered at 9:20."
+    },
+    {
+      "id": "ledger",
+      "title": "The missing funds",
+      "kind": "Document",
+      "source": "Library · accounts ledger",
+      "description": "The veterans’ fund ledger records unexplained transfers authorized by Colonel Mustard."
+    },
+    {
+      "id": "lead_pipe",
+      "title": "The handled lead pipe",
+      "kind": "Weapon",
+      "source": "Billiard Room · repair tray",
+      "description": "Dust has been wiped from the pipe’s grip, and a trace of blood remains at one end. The pipe could have caused the broad head injury in the library."
+    },
+    {
+      "id": "receipt",
+      "title": "A settled debt",
+      "kind": "Document",
+      "source": "Billiard Room · side table",
+      "description": "Ashcroft acknowledged Green’s debt as paid in full at 8:45, before the murder."
+    },
+    {
+      "id": "candlestick",
+      "title": "A dinner candlestick",
+      "kind": "Weapon",
+      "source": "Dining Room · beneath the sideboard",
+      "description": "The dented candlestick has old wax and a violet wool fiber on its base, but no visible blood. Its partner remains on the dinner table."
+    },
+    {
+      "id": "torn_sleeve",
+      "title": "The torn violet sleeve",
+      "kind": "Trace",
+      "source": "Dining Room · Mustard’s chair",
+      "description": "Mustard’s violet wool jacket has a torn sleeve and a missing regimental cufflink."
+    },
+    {
+      "id": "rope",
+      "title": "Rope",
+      "kind": "Weapon",
+      "source": "Conservatory · hanging planter",
+      "description": "The garden rope is still supporting a heavy planter. It is wet and stained with plant sap."
+    },
+    {
+      "id": "boots",
+      "title": "Mustard’s damaged boots",
+      "kind": "Trace",
+      "source": "Conservatory · doorway",
+      "description": "Boots marked C. Mustard have a triangular gap in the left heel."
+    },
+    {
+      "id": "wrench",
+      "title": "Wrench",
+      "kind": "Weapon",
+      "source": "Ballroom · organ toolbox",
+      "description": "The oily wrench has undisturbed dust on its handle. No matching oil marks were visible around the study desk."
+    },
+    {
+      "id": "announcement",
+      "title": "An interrupted announcement",
+      "kind": "Document",
+      "source": "Ballroom · music stand",
+      "description": "Ashcroft planned a public announcement about the veterans’ fund at 9:30."
+    },
+    {
+      "id": "dagger",
+      "title": "Dagger",
+      "kind": "Weapon",
+      "source": "Kitchen · dessert tray",
+      "description": "The dagger bears raspberry glaze from the cake. Its blade and point show no other visible stains."
+    },
+    {
+      "id": "tea_order",
+      "title": "The late tea order",
+      "kind": "Timeline",
+      "source": "Kitchen · tea tray",
+      "description": "White’s written tea order places Green helping in the kitchen at 9:12, shortly before the blackout."
+    },
+    {
+      "id": "wall_scrape",
+      "title": "Footsteps in the wall",
+      "kind": "Discovery",
+      "source": "Library · haunting",
+      "description": "Something moved inside the library’s outer wall, heading toward the study. There is a hollow space there that the floor plan does not show."
+    },
+    {
+      "id": "cold_draft",
+      "title": "A draft behind the bookcase",
+      "kind": "Trace",
+      "source": "Conservatory · haunting",
+      "description": "Cold air flows from behind the conservatory bookcase, exactly where the muddy trail ends. There is open space behind it."
+    },
+    {
+      "id": "scarlet_account",
+      "title": "Scarlet’s account",
+      "kind": "Testimony",
+      "source": "Miss Scarlet",
+      "description": "Scarlet says she and Peacock were at the lounge piano from 9:10 until the body was found."
+    },
+    {
+      "id": "mustard_departure",
+      "title": "Mustard left dinner",
+      "kind": "Testimony",
+      "source": "Miss Scarlet",
+      "description": "Scarlet saw Mustard walk toward the conservatory at about 9:10."
+    },
+    {
+      "id": "mustard_account",
+      "title": "Mustard’s claim",
+      "kind": "Testimony",
+      "source": "Colonel Mustard",
+      "description": "Mustard claims he stayed in the dining room all evening and never entered the study."
+    },
+    {
+      "id": "cufflink_response",
+      "title": "Mustard acknowledges the cufflink",
+      "kind": "Testimony",
+      "source": "Colonel Mustard",
+      "description": "Mustard recognizes the study cufflink as his, but says it was lost on an earlier visit."
+    },
+    {
+      "id": "fund_admission",
+      "title": "The borrowed funds",
+      "kind": "Testimony",
+      "source": "Colonel Mustard",
+      "description": "Mustard admits taking the charity money and being threatened with exposure by morning."
+    },
+    {
+      "id": "passage_admission",
+      "title": "A changed account",
+      "kind": "Testimony",
+      "source": "Colonel Mustard",
+      "description": "Mustard admits using the passage around 9:10, arguing with Ashcroft in the study, damaging his cuff, and hiding a candlestick afterward. He says Ashcroft was alive when he left; the body was found in the library."
+    },
+    {
+      "id": "white_account",
+      "title": "White’s kitchen account",
+      "kind": "Testimony",
+      "source": "Mrs. White",
+      "description": "White says she and Green were in the kitchen together during the blackout."
+    },
+    {
+      "id": "candlestick_timing",
+      "title": "The missing table ornament",
+      "kind": "Testimony",
+      "source": "Mrs. White",
+      "description": "White says both candlesticks were on the table at 9:05. She and Green stayed in the kitchen afterward and did not see one being removed."
+    },
+    {
+      "id": "passage_knowledge",
+      "title": "Who knew the ghost walk",
+      "kind": "Testimony",
+      "source": "Mrs. White",
+      "description": "White says Mustard knew the service passage from earlier private meetings with Ashcroft."
+    },
+    {
+      "id": "green_account",
+      "title": "Green’s kitchen account",
+      "kind": "Testimony",
+      "source": "Mr. Green",
+      "description": "Green independently places himself with White in the kitchen from about 9:10."
+    },
+    {
+      "id": "debt_response",
+      "title": "Green’s settled business",
+      "kind": "Testimony",
+      "source": "Mr. Green",
+      "description": "Green says the receipt settled his debt at 8:45."
+    },
+    {
+      "id": "fresh_tear",
+      "title": "A fresh tear",
+      "kind": "Testimony",
+      "source": "Mr. Green",
+      "description": "Green says Mustard’s violet sleeve was intact on arrival and torn after the scream."
+    },
+    {
+      "id": "peacock_account",
+      "title": "Peacock corroborates Scarlet",
+      "kind": "Testimony",
+      "source": "Mrs. Peacock",
+      "description": "Peacock independently confirms staying with Scarlet at the lounge piano during the blackout."
+    },
+    {
+      "id": "thud",
+      "title": "A thud at the quarter hour",
+      "kind": "Testimony",
+      "source": "Mrs. Peacock",
+      "description": "Peacock heard one heavy thud from the library at approximately 9:15, followed by footsteps toward the billiard room."
+    },
+    {
+      "id": "plum_account",
+      "title": "Plum’s account",
+      "kind": "Testimony",
+      "source": "Professor Plum",
+      "description": "Plum says he left the library during the blackout, went to the billiard room, and returned after the impact. This account conflicts with the scene evidence and his marked note."
+    },
+    {
+      "id": "injury",
+      "title": "Plum’s observation of the injury",
+      "kind": "Testimony",
+      "source": "Professor Plum",
+      "description": "Plum reports a broad injury to the back of Ashcroft’s head, with no visible puncture or gunshot wound. This is a witness observation, not a medical examination."
+    },
+    {
+      "id": "fiber_comparison",
+      "title": "Violet wool comparison",
+      "kind": "Testimony",
+      "source": "Professor Plum",
+      "description": "Plum says the wool on the candlestick resembles Mustard’s torn sleeve. This connects Mustard to the object, but does not establish when or how it was used."
+    },
+    {
+      "id": "library_scene",
+      "title": "Disturbed library scene",
+      "description": "The reading table has a fresh impact mark consistent with a heavy pipe. A muddy partial shoe mark leads from the library toward the billiard room.",
+      "type": "Trace",
+      "kind": "Testimony",
+      "source": "Library · reading table"
+    },
+    {
+      "id": "plum_notes",
+      "title": "Plum’s marked correspondence",
+      "description": "A page in Plum’s research notebook says Ashcroft planned to destroy the letters after dinner. The margin includes a note to retrieve them before the clock struck 9:15.",
+      "type": "Trace",
+      "kind": "Testimony",
+      "source": "Library · research notebook"
+    },
+    {
+      "id": "plum_confession",
+      "title": "Plum’s admission",
+      "description": "Plum admits taking the pipe from the billiard room, striking Ashcroft beside the library reading table, and returning the weapon afterward. His clock-checking story concealed those trips.",
+      "type": "Trace",
+      "kind": "Testimony",
+      "source": "Professor Plum · follow-up interview"
+    }
+  ],
+  "suspects": [
+    {
+      "id": "scarlet",
+      "name": "Miss Scarlet",
+      "greeting": "Edmund promised dinner and a look at his paintings. Instead, we got threats between courses. Go on, then. What do you want to know?",
+      "topics": [
+        {
+          "id": "whereabouts",
+          "prompt": "Where were you when the lights went out?",
+          "reply": "At the lounge piano. I started playing around 9:05; Mrs. Peacock joined me at ten past. We stayed there until the scream. Ask her.",
+          "clue": "scarlet_account",
+          "requires": []
+        },
+        {
+          "id": "victim",
+          "prompt": "What brought you to Ashcroft’s dinner?",
+          "reply": "His late wife’s paintings. We had agreed on a price, then over dinner he doubled it. I told him exactly what I thought of that. Loudly, I am afraid.",
+          "clue": null,
+          "requires": []
+        },
+        {
+          "id": "movement",
+          "prompt": "These boots were in the conservatory. Did you see Mustard go there?",
+          "reply": "Yes. About ten past nine, he crossed the hall toward the conservatory. I could see him through the lounge doorway. Said he needed some air. In this weather? I remember thinking that was odd.",
+          "clue": "mustard_departure",
+          "requires": [
+            "boots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mustard",
+      "name": "Colonel Mustard",
+      "greeting": "Shut the door, would you? This house is cold enough without everyone wandering about. Ask your questions. I have nothing to hide.",
+      "topics": [
+        {
+          "id": "whereabouts",
+          "prompt": "Where were you at a quarter past nine?",
+          "reply": "The dining room. I stayed there after dinner. I never entered the study tonight. You can write that down.",
+          "clue": "mustard_account",
+          "requires": []
+        },
+        {
+          "id": "victim",
+          "prompt": "What were you and Ashcroft arguing about?",
+          "reply": "Charity accounts. I administer the veterans’ fund; Edmund checks the books. He had questions about a few transfers. An accounting matter, that is all.",
+          "clue": null,
+          "requires": []
+        },
+        {
+          "id": "cufflink",
+          "prompt": "I found your cufflink caught in Ashcroft’s desk. How did it get there?",
+          "reply": "Yes, that is my regimental crest. I have visited that study dozens of times. It could have come off on any of them. Finding a cufflink does not tell you when it was lost.",
+          "clue": "cufflink_response",
+          "requires": [
+            "cufflink"
+          ]
+        },
+        {
+          "id": "fund",
+          "prompt": "The ledger shows missing money. Was Ashcroft going to expose you?",
+          "reply": "I borrowed it. I had every intention of putting it back. Edmund gave me until morning, then wrote that damned announcement into the programme. He was going to tell them all tonight.",
+          "clue": "fund_admission",
+          "requires": [
+            "blackmail_letter",
+            "ledger"
+          ]
+        },
+        {
+          "id": "passage",
+          "prompt": "You said you stayed at dinner. Why does your boot match the passage print?",
+          "reply": "All right. I went through the passage just after ten past nine. Edmund and I argued in the study. I caught my cuff on his desk and knocked a candlestick against it. I hid the thing under the sideboard when I came back. Shameful, yes. But he was alive when I left, and he was found in the library.",
+          "clue": "passage_admission",
+          "requires": [
+            "passage_tracks",
+            "boots",
+            "mustard_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white",
+      "name": "Mrs. White",
+      "greeting": "Twenty years I have kept this house running. I know which floorboards creak and which doors stick. Tonight, everyone would rather blame the ghosts.",
+      "topics": [
+        {
+          "id": "whereabouts",
+          "prompt": "Who was with you during the blackout?",
+          "reply": "Mr. Green. We were in the kitchen getting the tea ready. He had both hands on that heavy kettle when the lights failed. We stayed together until the scream.",
+          "clue": "white_account",
+          "requires": []
+        },
+        {
+          "id": "victim",
+          "prompt": "What would selling the estate have meant for you?",
+          "reply": "My job gone, and my room with it. I was angry, of course I was. But he had written me a reference. There were other houses. I had already started packing.",
+          "clue": null,
+          "requires": []
+        },
+        {
+          "id": "candlestick",
+          "prompt": "When did you last see both candlesticks on the table?",
+          "reply": "Five past nine, when I cleared the plates. Both were there. Mr. Green and I stayed in the kitchen afterward, right through the blackout. I did not see who took one.",
+          "clue": "candlestick_timing",
+          "requires": [
+            "candlestick"
+          ]
+        },
+        {
+          "id": "haunting",
+          "prompt": "What can you tell me about the hidden passage?",
+          "reply": "The ghost walk, the family called it. Conservatory to study, behind the library wall. The colonel knew it well enough. Mr. Ashcroft used to let him in that way for their private charity meetings.",
+          "clue": "passage_knowledge",
+          "requires": [
+            "passage_latch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "Mr. Green",
+      "greeting": "You have heard about the debt, I suppose. Everyone has. Before you make up your mind about me, at least hear what happened tonight.",
+      "topics": [
+        {
+          "id": "whereabouts",
+          "prompt": "Can anyone confirm where you were?",
+          "reply": "Mrs. White can. I went to the kitchen around ten past nine to help with the tea. I was still there when the power failed. Neither of us left until we heard the scream.",
+          "clue": "green_account",
+          "requires": []
+        },
+        {
+          "id": "debt",
+          "prompt": "This receipt says your debt was paid. Is that right?",
+          "reply": "Eight forty-five. Every penny, and his signature underneath. I kept asking him for a receipt because I knew what people would say. For once, that seems to have been sensible.",
+          "clue": "debt_response",
+          "requires": [
+            "receipt"
+          ]
+        },
+        {
+          "id": "jacket",
+          "prompt": "Was Mustard’s sleeve already torn when he arrived?",
+          "reply": "No. I noticed the jacket at dinner; rather hard to miss that violet wool. After the scream, he came into the hall and took it off. That was when I saw the rip.",
+          "clue": "fresh_tear",
+          "requires": [
+            "torn_sleeve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peacock",
+      "name": "Mrs. Peacock",
+      "greeting": "Edmund always did enjoy making his guests uncomfortable. I never imagined the evening would end like this. Sit down. My hands are still shaking.",
+      "topics": [
+        {
+          "id": "whereabouts",
+          "prompt": "Were you with Miss Scarlet throughout the blackout?",
+          "reply": "Yes. I joined her at the piano at ten past nine and stayed until the scream. When the room went dark, I caught her hand. Neither of us let go until the lights returned.",
+          "clue": "peacock_account",
+          "requires": []
+        },
+        {
+          "id": "victim",
+          "prompt": "Did Ashcroft threaten to withdraw his hospital donation?",
+          "reply": "At dinner, in front of everyone. He knew we were counting on it. I was humiliated, and furious with him. But I had other donors to call in the morning. I still do.",
+          "clue": null,
+          "requires": []
+        },
+        {
+          "id": "sound",
+          "prompt": "This watch stopped at 9:15. Did you hear anything around then?",
+          "reply": "The clock had just struck the quarter when I heard a heavy thud from the library. Then quick footsteps along the south corridor, toward the billiard room. I could hear them even over the rain.",
+          "clue": "thud",
+          "requires": [
+            "stopped_watch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plum",
+      "name": "Professor Plum",
+      "greeting": "Forgive me. I keep reaching for my watch, and of course it has stopped. Ask me what you need. I will try to be precise.",
+      "topics": [
+        {
+          "id": "whereabouts",
+          "prompt": "What do you remember about the blackout?",
+          "reply": "I was in the library until the lights failed. My watch fell; I went to the billiard room to check the clock. Then I heard the impact and came back. No, I did not see anyone pass me in the corridor.",
+          "clue": "plum_account",
+          "requires": []
+        },
+        {
+          "id": "victim",
+          "prompt": "What did you need from Ashcroft?",
+          "reply": "The family letters. Years of work, and he knew it. At dinner he told me he would burn them that very night. He said some histories were better forgotten. Imagine hearing that after everything I had put into the research.",
+          "clue": null,
+          "requires": []
+        },
+        {
+          "id": "injury",
+          "prompt": "You saw the body. What did you notice about the injury?",
+          "reply": "A broad injury at the back of his head. A heavy, blunt object would fit. No, I cannot tell you which one from the injury alone. I have already told you everything I observed.",
+          "clue": "injury",
+          "requires": [
+            "library_scene"
+          ]
+        },
+        {
+          "id": "fiber",
+          "prompt": "Does the wool on this candlestick match Mustard’s torn sleeve?",
+          "reply": "The color and weave look alike. That suggests contact with his jacket, yes. But it does not tell us when it happened, or make the candlestick a murder weapon. Keep the scene of the death in mind.",
+          "clue": "fiber_comparison",
+          "requires": [
+            "candlestick",
+            "torn_sleeve"
+          ]
+        },
+        {
+          "id": "pipe_confrontation",
+          "prompt": "Your note says “before 9:15.” The pipe matches the table damage. Why did you go to the billiard room?",
+          "reply": "Not to check the clock. To get the pipe. Edmund was by the reading table with the letters, and I thought he was about to burn them. I struck him, then put the pipe back. That story about the clock was all I could think of. Years spent piecing together other people’s lives, and I destroyed his in a moment.",
+          "clue": "plum_confession",
+          "requires": [
+            "lead_pipe",
+            "library_scene",
+            "plum_notes",
+            "stopped_watch"
+          ]
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "id": "candlestick",
+      "name": "Candlestick"
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger"
+    },
+    {
+      "id": "lead_pipe",
+      "name": "Lead pipe"
+    },
+    {
+      "id": "revolver",
+      "name": "Revolver"
+    },
+    {
+      "id": "rope",
+      "name": "Rope"
+    },
+    {
+      "id": "wrench",
+      "name": "Wrench"
+    }
+  ],
+  "solution": {
+    "suspect": "plum",
+    "weapon": "lead_pipe",
+    "room": "library",
+    "explanation": "Professor Plum killed Edmund Ashcroft in the library with the lead pipe at about 9:15. Ashcroft had threatened to burn the letters on which Plum’s research depended. The notebook records that threat and Plum’s intention to retrieve them before the quarter hour. The handled pipe bears blood and matches the fresh groove in the reading table; the stopped watch and Peacock’s account place the attack during the blackout. Plum claimed he went to the billiard room to check the clock, but his final account admits fetching the pipe and returning it after the blow. The muddy mark toward the south corridor supports that route. Mustard’s theft and his argument with Ashcroft in the study explain the cufflink, bootprint, and candlestick fiber. Those clues expose a different secret, not the library murder."
+  }
+}

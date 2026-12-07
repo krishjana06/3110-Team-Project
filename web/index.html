@@ -18,7 +18,7 @@
         <nav class="workspace-tabs" role="tablist" aria-label="Investigation workspace">
           <button id="tab-house" type="button" role="tab" data-view="house" aria-controls="view-house" aria-selected="true">The house</button>
           <button id="tab-evidence" type="button" role="tab" data-view="evidence" aria-controls="view-evidence" aria-selected="false" tabindex="-1">Your evidence <span id="evidence-count" class="count">0</span></button>
-          <button id="tab-accusation" type="button" role="tab" data-view="accusation" aria-controls="view-accusation" aria-selected="false" tabindex="-1">Make accusation</button>
+          <button id="tab-accusation" type="button" role="tab" data-view="accusation" aria-controls="view-accusation" aria-selected="false" tabindex="-1">Make an accusation</button>
         </nav>
         <span class="team-credit">The Boo Crew</span>
       </header>
@@ -36,7 +36,7 @@
       <div id="workspace" class="workspace" tabindex="-1">
         <section id="view-house" class="workspace-view house-view" role="tabpanel" aria-labelledby="tab-house">
           <section class="map-panel" aria-labelledby="map-title">
-            <div class="panel-toolbar"><h2 id="map-title">House plan <span>Ground floor</span></h2><button id="map-accusation" class="map-accusation" type="button">Make accusation</button></div>
+            <div class="panel-toolbar"><h2 id="map-title">House plan <span>Ground floor</span></h2><button id="map-accusation" class="map-accusation" type="button" aria-controls="view-accusation">Make an accusation <span aria-hidden="true">→</span></button></div>
             <div class="map-viewport">
               <div class="plan-canvas">
                 <img class="estate-art" src="/assets/estate-plan.svg" alt="Architectural ground-floor plan of nine rooms, showing furniture, corridors, windows, and doorway openings." fetchpriority="high" />
@@ -81,7 +81,34 @@
         </section>
 
         <section id="view-accusation" class="workspace-view accusation-view" role="tabpanel" aria-labelledby="tab-accusation" hidden>
-          <div class="accusation-scroll"><div class="accusation-layout"><div class="accusation-intro"><h2>Make an accusation</h2><p>Identify who killed Edmund Ashcroft, which weapon they used, and where the murder happened.</p><p class="muted">An incorrect accusation lets you continue investigating.</p><button class="text-button" type="button" id="review-evidence">Review evidence <span id="accusation-evidence-count" class="count">0</span></button></div><div class="accusation-note"><form id="accusation-form"><label>Suspect<select id="accused" required><option value="">Choose a suspect</option></select></label><label>Weapon<select id="weapon" required><option value="">Choose a weapon</option></select></label><label>Room<select id="location" required><option value="">Choose a room</option></select></label><button class="question accuse-button" type="submit">Submit accusation</button></form><p id="accusation-feedback" role="status" class="accusation-feedback" hidden></p><div id="ending" class="ending" role="status" hidden></div></div></div></div>
+          <div class="accusation-scroll">
+            <div class="accusation-layout">
+              <div class="accusation-intro">
+                <h2>Ready to solve the case?</h2>
+                <p>Choose who killed Edmund Ashcroft, what they used, and where it happened. Check your theory below, then submit your accusation.</p>
+                <p class="muted">Wrong theory? You can keep investigating and try again. Your evidence stays with you.</p>
+                <div class="accusation-actions">
+                  <button class="text-button" type="button" id="review-evidence">Review evidence <span id="accusation-evidence-count" class="count">0</span></button>
+                  <button class="text-button" type="button" id="return-to-house">Keep investigating</button>
+                </div>
+              </div>
+              <div class="accusation-note">
+                <form id="accusation-form" aria-describedby="accusation-help">
+                  <label for="accused">1. Who did it?</label>
+                  <select id="accused" required><option value="">Choose a suspect</option></select>
+                  <label for="weapon">2. What did they use?</label>
+                  <select id="weapon" required><option value="">Choose a weapon</option></select>
+                  <label for="location">3. Where did it happen?</label>
+                  <select id="location" required><option value="">Choose the murder room</option></select>
+                  <div class="accusation-theory"><h3>Your theory</h3><p id="accusation-summary" aria-live="polite" aria-atomic="true">Your accusation will appear here as you choose.</p></div>
+                  <p id="accusation-help" class="accusation-help">Choose a suspect, weapon, and room to submit an accusation.</p>
+                  <button class="question accuse-button" type="submit" aria-describedby="accusation-help" disabled>Submit accusation</button>
+                </form>
+                <p id="accusation-feedback" role="status" class="accusation-feedback" hidden></p>
+                <div id="ending" class="ending" role="status" hidden></div>
+              </div>
+            </div>
+          </div>
         </section>
       </div>
       <footer class="workspace-footer"><span>Investigation in progress</span><span>Progress is kept until the server stops.</span></footer>
