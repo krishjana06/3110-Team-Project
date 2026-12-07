@@ -78,3 +78,17 @@ the OUnit suite `test/state_suite.ml`. Expected test results were derived by
 hand from `data/case.json` and a hand-written save file, not from program
 output, and the suite was confirmed to fail against three deliberately broken
 copies of `State`. Review by the backup owner is pending.
+
+## Full playthrough tests — December 7, 2026
+
+Vikram Davey (vsd24) owns the interface and testing area; Connor Mark (cgm223)
+is the backup owner. Claude (Opus 5) helped write `test/playthrough_suite.ml`,
+which solves a case from an empty notebook through to the accusation by driving
+`State` the way the server does, together with the `test/dune` rules that run
+it against each of the three authored cases, and the corresponding sections of
+`test/README.md`. The suite is written against the case file rather than
+against a particular story, so its expected answers come from the case data and
+the game's rules rather than from program output. It was confirmed to fail
+against deliberately broken copies of `State.inspect` and `State.accuse` and
+against a case file carrying an unobtainable clue. Review by the backup owner
+is pending.

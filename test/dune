@@ -31,3 +31,39 @@
  (modules state_suite)
  (libraries case dialogue house state ounit2 yojson)
  (deps ../data/case.json))
+
+; The playthrough suite is written against the case file rather than against
+; one story, so the same checks run against every case the game may pick at
+; startup. The test stanza covers the case named by the directory's
+; CASE_VARIANT; the rules below run the same executable again for the others,
+; so no authored case reaches a player without having been played to its end.
+
+(test
+ (name playthrough_suite)
+ (modules playthrough_suite)
+ (libraries case dialogue house state ounit2 yojson)
+ (deps
+  ../data/case.json
+  (glob_files ../data/cases/*.json)))
+
+(rule
+ (alias runtest)
+ (deps
+  ../data/case.json
+  (glob_files ../data/cases/*.json))
+ (action
+  (setenv
+   CASE_VARIANT
+   white
+   (run %{exe:playthrough_suite.exe}))))
+
+(rule
+ (alias runtest)
+ (deps
+  ../data/case.json
+  (glob_files ../data/cases/*.json))
+ (action
+  (setenv
+   CASE_VARIANT
+   plum
+   (run %{exe:playthrough_suite.exe}))))
