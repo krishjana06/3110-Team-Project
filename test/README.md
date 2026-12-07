@@ -119,6 +119,48 @@ question, a location never visited, a question asked without the clues it
 needs or without the clue it gives, an event fired without its clue, and the
 ghost walk used without the latch.
 
+### `test/playthrough_suite.ml`: OUnit2, 12 checks, run once per case
+
+Full playthroughs. The suites above check one module at a time against
+hand-written fixtures; this one drives `State` exactly as the server does —
+inspecting, asking, moving, haunting — and asks whether the case the team
+actually ships can be played to its end.
+
+Nothing in it is written against a particular story. The solver works from the
+case file alone, so `test/dune` runs the same twelve checks three times, once
+for each authored case. That matters because the game picks one of those cases
+at random at startup: a story that could not be finished would reach a player
+rather than a failing test unless all three are played.
+
+The solver is deliberately more thorough than any player. In each pass it
+fires every event due, inspects every object it can open, puts every open
+question to every suspect, and walks — breadth-first, not at random — to every
+room it can reach, repeating until a whole pass turns up nothing new. A clue it
+never reaches is therefore a clue *no* player can reach, and a case it cannot
+finish is unfinishable rather than merely hard.
+
+**Reaching the end.** A complete playthrough finds every clue in the case and
+enters every room of the house. The same holds starting from each of
+`House.start_rooms`, which is what the game draws from, so no unlucky opening
+room can strand a player.
+
+**The accusation.** The case's own solution is accepted and sets an ending; an
+accusation with the wrong weapon is refused and leaves the notebook, the
+journal, and the ending untouched.
+
+**The journal.** A whole playthrough writes to it, and no entry has an empty
+speaker, prompt, or text.
+
+**Saving a finished game.** A completed playthrough is written to JSON and read
+back with its clues, location, visited rooms, fired events, and journal intact,
+and the resumed game still accepts the solution.
+
+**Invalid input.** The server turns whatever arrives over HTTP into these same
+calls, so these are the identifiers a hand-written request can carry: an
+unknown room, an unknown question, a question already answered, and every gated
+object inspected with an empty notebook. Each is refused, and each leaves the
+clues, the location, and the journal exactly as they were.
+
 ### `test/case_test.ml`
 
 An earlier, narrower set of checks over the written case, kept because it
@@ -135,14 +177,19 @@ check were confirmed against deliberately broken copies of the project:
 | `House.haunt` no longer checks whether an event already fired | `an event fires only once`, `an event waits for its clue`, and `starting-room events wait for haunt` failed; the other 24 house checks passed |
 | `House.passage_open` returns `true` always | `hallways join their rooms`, `a hallway is preferred to a passage`, `refused moves change nothing`, and `the ghost walk opens with the portrait latch` failed; the other 23 passed |
 | Changed `Case.unlocked` to return `true` always | `an object stays locked until every requirement is held` and `the hidden passage stays shut until the portrait is examined` both failed; the other 32 passed |
-
 | `House.start_rooms` returns every room, ignoring hallways | `start rooms are on a hallway` and `a random start draws every start room` failed; the other 30 house checks passed |
 | `State.add_clue` no longer passes the clue on to interviews | `a search opens a question in an interview already begun` failed; the other 42 state checks passed |
 | `State.of_json` skips the checks that a save matches the case | the four refusals for questions, events, and passages without their clues failed; the other 39 passed |
 | `State.move` no longer journals the first trip through a passage | `the first trip through a passage is journaled first` failed; the other 42 passed |
+| `State.inspect` stops checking an object's requirements | `an object stays locked until its clues are held` failed in all three playthroughs; the other 11 checks passed in each |
+| `State.accuse` accepts every accusation | `a wrong accusation loses no progress` failed in all three playthroughs; the other 11 checks passed in each |
+| Added a clue to `data/case.json` that nothing yields | in the Mustard playthrough `a playthrough finds every clue in the case` and `the case can be solved from any starting room` failed, and the two matching checks in the case suite failed; the White and Plum playthroughs, the house suite, and the state suite all passed |
 
 In every case exactly the tests that should have failed did, and nothing else
 did.
+
+Note that `dune test` caches results, so a mutation may appear to change
+nothing. Use `dune test --force`.
 
 ## Manual and non-OCaml checks
 
@@ -152,19 +199,15 @@ DOM checks, Node and a package installed outside the repository.
 Start a server first:
 
 ```sh
-SAVE_FILE= START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
-```
-
-Both checks follow a fixed route from the study, so pin the start room with
-`START_ROOM=study`; without it the game starts in a random room. Both also
-need a fresh game, so `SAVE_FILE=` (empty) turns saving off; otherwise the
-server would resume whatever `save.json` holds.
-CASE_VARIANT=mustard START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
+SAVE_FILE= CASE_VARIANT=mustard START_ROOM=study PORT=8082 NO_BROWSER=1 \
+  dune exec bin/main.exe
 ```
 
 Both checks use the Mustard case and follow a fixed route from the study, so
 pin the case with `CASE_VARIANT=mustard` and the start room with
-`START_ROOM=study`. Without these settings, both are selected at random.
+`START_ROOM=study`; without them the game picks both at random. Both also need
+a fresh game, so `SAVE_FILE=` (empty) turns saving off; otherwise the server
+would resume whatever `save.json` holds.
 
 Then, in another shell:
 
