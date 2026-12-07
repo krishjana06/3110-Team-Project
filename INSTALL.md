@@ -176,9 +176,13 @@ node --check web/app.js
   5.3.0, OPAM 2.5.2, and Dune 3.24.2. From an isolated OPAM root, the switch
   creation, package installation, `dune build`, and `dune test --force`
   commands all succeeded. This used the current checkout, not a fresh clone.
-- Independent teammate check on a fresh clone and fresh OPAM switch: pending.
-  Before submission, have a teammate other than the instructions' author follow
-  these steps and record their name, OS/version, and OCaml version here.
-- Tester: pending
-- OS/version: pending
-- OCaml version: pending
+- Independent teammate check on a fresh clone and fresh OPAM switch: passed.
+  Vikram Davey (vsd24), who did not write these instructions, cloned the
+  repository into an empty directory, created the `haunted-murder` switch from
+  scratch, installed the listed packages, and ran `dune build`,
+  `dune test --force`, and `dune exec bin/main.exe`. Every step succeeded as
+  written, with no undocumented prerequisite and no change to any command, and
+  the server served the game in a browser.
+- Tester: Vikram Davey (vsd24), December 7, 2026
+- OS/version: macOS 14.1.1
+- OCaml version: 5.3.0
