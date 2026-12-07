@@ -110,3 +110,19 @@ val haunt : Case.t -> clues:string list -> t -> t * Case.event list
     event, provided it is listed after it. Calling [haunt] again immediately
     fires nothing. Call it whenever the player gains a clue, because an event
     may be waiting in their room for exactly that clue. *)
+
+val restore :
+  Case.t ->
+  location:string ->
+  visited:string list ->
+  fired:string list ->
+  passages_used:string list ->
+  t
+(** [restore case ~location ~visited ~fired ~passages_used] is the house a
+    saved game describes: the player standing in [location], having visited
+    [visited], with the events [fired] already happened and the passages
+    [passages_used] already walked, each list in the order given. It fires
+    nothing. Used to resume a saved game.
+    @raise Invalid_argument
+      naming the problem if any room, event, or passage is not in [case], if
+      any list repeats an identifier, or if [location] is not in [visited]. *)

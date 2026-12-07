@@ -34,6 +34,17 @@ let suspects =
 
 let start ?(clues = []) suspect = { suspect; asked = []; found_clues = clues }
 let clues session = session.found_clues
+let asked session = List.rev session.asked
+
+let resume suspect ~asked ~clues =
+  List.iteri
+    (fun i id ->
+      if not (List.exists (fun (topic : topic) -> topic.id = id) suspect.topics) then
+        invalid_arg ("Dialogue.resume: " ^ suspect.id ^ " has no question " ^ id);
+      if List.mem id (List.filteri (fun j _ -> j < i) asked) then
+        invalid_arg ("Dialogue.resume: question " ^ id ^ " repeated for " ^ suspect.id))
+    asked;
+  { suspect; asked = List.rev asked; found_clues = clues }
 
 let add_clues session clues =
   let found_clues =

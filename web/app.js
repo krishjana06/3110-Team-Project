@@ -686,6 +686,14 @@ document.querySelector("#return-to-house").addEventListener("click", () => {
 });
 const briefing = document.querySelector("#briefing-dialog");
 document.querySelector("#briefing-open").addEventListener("click", () => briefing.showModal());
+document.querySelector("#new-game").addEventListener("click", () => {
+  // The game is saved after every action, so starting over throws that save away.
+  if (!window.confirm("Start a new game? Your saved progress will be lost.")) return;
+  selectedCharacter = null;
+  requestState("/api/new-game", {}, () => {
+    document.querySelector("#discovery").hidden = true;
+  });
+});
 document.querySelector("#briefing-close").addEventListener("click", () => briefing.close());
 briefing.addEventListener("click", (event) => {
   if (event.target !== briefing) return;

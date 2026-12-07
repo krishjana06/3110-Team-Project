@@ -65,3 +65,16 @@ Suchit Basineni (ssb278). Claude (Opus 5.5) helped add `House.start_at`,
 the pinned start in the HTTP and DOM integration checks. The new tests were
 confirmed to fail against a deliberately broken `House.start_rooms`. Review by
 the backup owner is pending.
+
+## Game state and saving — December 6, 2026
+
+Sachin Chhaya (sc3482) owns game state, saving, and the notebook; Vikram Davey
+(vsd24) is the backup owner. Claude (Opus 5.5) helped write the `State` module
+(`lib/state.mli`, `lib/state.ml`), which moves the clues, interviews, house,
+journal, and ending out of `bin/main.ml` and adds saving and loading; the
+`House.restore`, `Dialogue.asked`, and `Dialogue.resume` functions saving
+needs; the autosave, resume, `/api/new-game` route, and New game button; and
+the OUnit suite `test/state_suite.ml`. Expected test results were derived by
+hand from `data/case.json` and a hand-written save file, not from program
+output, and the suite was confirmed to fail against three deliberately broken
+copies of `State`. Review by the backup owner is pending.

@@ -127,3 +127,19 @@ let move (case : Case.t) ~clues house destination =
         match passages_between case house.location destination with
         | locked :: _ -> (house, Passage_locked locked)
         | [] -> (house, Not_connected))
+
+let restore (case : Case.t) ~location ~visited ~fired ~passages_used =
+  let fail message = invalid_arg ("House.restore: " ^ message) in
+  let check label known ids =
+    List.iteri
+      (fun i id ->
+        if not (List.mem id known) then fail ("unknown " ^ label ^ " " ^ id);
+        if List.mem id (List.filteri (fun j _ -> j < i) ids) then
+          fail ("repeated " ^ label ^ " " ^ id))
+      ids
+  in
+  check "room" (List.map (fun (r : Case.room) -> r.id) case.rooms) visited;
+  check "event" (List.map (fun (e : Case.event) -> e.id) case.events) fired;
+  check "passage" (List.map (fun (p : Case.passage) -> p.id) case.passages) passages_used;
+  if not (List.mem location visited) then fail ("location " ^ location ^ " was never visited");
+  { location; visited; fired; passages_used }

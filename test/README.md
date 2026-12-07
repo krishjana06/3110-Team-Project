@@ -90,6 +90,35 @@ reachable from every one of them by hallways alone (the passage is a shortcut, n
 ghost walk opens with the portrait latch, and every event is in a reachable
 room.
 
+### `test/state_suite.ml`: OUnit2, 43 checks
+
+The game state and saving. `State` follows the shipped case, so these use
+`data/case.json`; the facts they rely on are listed at the top of the suite.
+
+**Actions.** A new game is empty. A clue is added once and kept in the order
+found, and a clue found by searching opens a follow-up question in an
+interview that had already begun. A new find is journaled under its room;
+searching again, a locked object, a refused question, a refused move, and a
+wrong accusation each return the state untouched. An answer is journaled and
+gives its clue, an event's clue goes into the notebook, the first trip through
+the ghost walk is journaled before the draft that greets the player, and the
+right accusation sets the ending.
+
+**Saving and loading.** A played game (searches, two suspects questioned, an
+event, the ghost walk) is saved and read back to the same JSON, and the
+resumed game plays on where it stopped: answered questions stay answered and
+open ones stay open. A save written to disk loads back and leaves no temporary
+file. A missing file and a truncated file are refused.
+
+**Bad saves.** One hand-written valid save, changed in exactly one place per
+check, with the full refusal message asserted. Corrupted: a missing field, a
+field of the wrong type, a repeated clue, a question asked twice, a journal
+entry missing its text, an ending that is not text. Out of date with the case:
+another version or another case, an unknown clue, room, event, suspect, or
+question, a location never visited, a question asked without the clues it
+needs or without the clue it gives, an event fired without its clue, and the
+ghost walk used without the latch.
+
 ### `test/case_test.ml`
 
 An earlier, narrower set of checks over the written case, kept because it
@@ -108,6 +137,9 @@ check were confirmed against deliberately broken copies of the project:
 | Changed `Case.unlocked` to return `true` always | `an object stays locked until every requirement is held` and `the hidden passage stays shut until the portrait is examined` both failed; the other 32 passed |
 
 | `House.start_rooms` returns every room, ignoring hallways | `start rooms are on a hallway` and `a random start draws every start room` failed; the other 30 house checks passed |
+| `State.add_clue` no longer passes the clue on to interviews | `a search opens a question in an interview already begun` failed; the other 42 state checks passed |
+| `State.of_json` skips the checks that a save matches the case | the four refusals for questions, events, and passages without their clues failed; the other 39 passed |
+| `State.move` no longer journals the first trip through a passage | `the first trip through a passage is journaled first` failed; the other 42 passed |
 
 In every case exactly the tests that should have failed did, and nothing else
 did.
@@ -120,6 +152,13 @@ DOM checks, Node and a package installed outside the repository.
 Start a server first:
 
 ```sh
+SAVE_FILE= START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
+```
+
+Both checks follow a fixed route from the study, so pin the start room with
+`START_ROOM=study`; without it the game starts in a random room. Both also
+need a fresh game, so `SAVE_FILE=` (empty) turns saving off; otherwise the
+server would resume whatever `save.json` holds.
 CASE_VARIANT=mustard START_ROOM=study PORT=8082 NO_BROWSER=1 dune exec bin/main.exe
 ```
 

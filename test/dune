@@ -25,3 +25,9 @@
   ../data/case.json
   (glob_files ../data/cases/*.json)
   (glob_files fixtures/*.json)))
+
+(test
+ (name state_suite)
+ (modules state_suite)
+ (libraries case dialogue house state ounit2 yojson)
+ (deps ../data/case.json))
